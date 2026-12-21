@@ -13,7 +13,8 @@
     "sim": "tsx tools/sim.ts",
     "budget": "node tools/check-budget.mjs",
     "check": "npm run typecheck && npm run validate && npm run test && npm run build && npm run budget",
-    "tiendo": "node tools/tu-gop/tien-do.mjs"
+    "tiendo": "node tools/tu-gop/tien-do.mjs",
+    "phien": "node tools/tu-gop/phien.mjs"
   },
   "dependencies": {
     "three": "^0.188.0"
