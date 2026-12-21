@@ -41,3 +41,12 @@ Chỉ chủ dự án ghi trạng thái "Đã chốt". Luồng AI được thêm 
 - **Ngày:** 21/12/2026 · **Trạng thái:** Đang áp dụng, chờ chủ dự án xác nhận
 - **Quyết định:** Không máy chủ, không tài khoản, không đấu trực tuyến, không thu thập dữ liệu, không quảng cáo, không mua bán trong game.
 - **Lý do:** GDD mục 9: giảm rủi ro pháp lý và phù hợp trẻ em.
+
+## QĐ-007 — Tự gộp PR không có người duyệt
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Đã chốt (theo yêu cầu của chủ dự án)
+- **Quyết định:** Bốn luồng chạy theo lịch mỗi giờ. PR nằm trọn trong phần sở hữu của một luồng, không chạm tệp được bảo vệ, và đạt `npm run check` sau khi gộp thử với `main` thì được máy gộp. PR khác chờ chủ dự án. PR xung đột hoặc trượt kiểm tra bị đóng và nhiệm vụ được làm lại từ `main` mới.
+- **Tệp được bảo vệ:** danh sách `baoVe` trong `.github/so-huu.json`. Gồm cấu hình CI, `package.json`, máy tự gộp, `AGENTS.md`, tài liệu thiết kế và hợp đồng, tệp nối dây `src/main.ts`, ngân sách hiệu năng.
+- **Lý do giữ các tệp này cho người:** chúng quyết định cái gì được chạy, cái gì được kiểm tra và cái gì được gộp. Nếu máy tự gộp thay đổi ở đó, một PR có thể tự nới luật cho chính nó.
+- **Rủi ro chấp nhận:** không ai xem tranh, lời thoại, kiến thức trước khi chúng lên bản công khai. Bù lại bằng chơi thử định kỳ và nút hoàn lại.
+- **Cách dừng:** `tuGop.bat = false` trong `.github/so-huu.json`.

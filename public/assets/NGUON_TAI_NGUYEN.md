@@ -1,6 +1,14 @@
-# Sổ nguồn gốc tài nguyên
+# Quy tắc nhận tài nguyên
 
-Mỗi tệp trong `public/assets/` có một dòng ở đây. Tài nguyên không có dòng tương ứng sẽ bị từ chối khi duyệt PR.
+Mỗi thư mục tài nguyên có sổ riêng, do luồng sở hữu thư mục đó ghi:
+
+| Thư mục | Sổ nguồn gốc | Luồng ghi |
+| --- | --- | --- |
+| `public/assets/models/` | `models/NGUON.md` | do-hoa |
+| `public/assets/art/` | `art/NGUON.md` | do-hoa |
+| `public/assets/audio/` | `audio/NGUON.md` | cot-truyen |
+
+Tài nguyên không có dòng trong sổ của thư mục sẽ bị từ chối.
 
 Chỉ nhận tài nguyên thuộc một trong ba loại:
 
@@ -9,7 +17,3 @@ Chỉ nhận tài nguyên thuộc một trong ba loại:
 3. Tạo bằng công cụ AI mà điều khoản của công cụ cho phép dùng thương mại.
 
 Không nhận tài nguyên trích từ phim, game, sách khác, kể cả khi đã chỉnh sửa.
-
-| Tệp | Loại | Người hoặc công cụ tạo | Giấy phép | Bằng chứng | Ngày thêm | Luồng |
-| --- | --- | --- | --- | --- | --- | --- |
-| (chưa có tài nguyên nào) | | | | | | |

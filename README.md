@@ -20,7 +20,7 @@ npm run check    # kiểm tra kiểu, dữ liệu, test, build, ngân sách dung
 
 ## Kho này được phát triển thế nào
 
-Bốn luồng AI làm song song, mỗi luồng một mảng: đồ họa, gameplay, cốt truyện, hiệu năng. Chủ dự án duyệt và gộp PR.
+Bốn luồng AI làm song song, mỗi luồng một mảng: đồ họa, gameplay, cốt truyện, hiệu năng. Các phiên chạy theo lịch, mỗi phiên mở một PR, và một máy trong GitHub Actions tự gộp PR đạt kiểm tra.
 
 | Muốn biết | Đọc |
 | --- | --- |
@@ -28,10 +28,10 @@ Bốn luồng AI làm song song, mỗi luồng một mảng: đồ họa, gamepl
 | Luật chung cho mọi luồng AI | [AGENTS.md](AGENTS.md) |
 | Cách giao việc cho Codex | [docs/LOI_NHAC_CODEX.md](docs/LOI_NHAC_CODEX.md) |
 | Mỗi luồng làm gì, được sửa gì | [docs/luong/](docs/luong/) |
-| Việc đang tới đâu | [docs/TIEN_DO.md](docs/TIEN_DO.md) và `npm run tiendo` |
+| Việc đang tới đâu, PR nào đang chờ | [docs/BANG_TIN.md](docs/BANG_TIN.md) và `npm run tiendo` |
 | Phiên trước để lại gì | [docs/ban-giao/](docs/ban-giao/) |
 | Các luồng nối với nhau ở đâu | [docs/HOP_DONG.md](docs/HOP_DONG.md), [docs/KIEN_TRUC.md](docs/KIEN_TRUC.md) |
-| Nhánh, PR, tránh xung đột | [docs/QUY_TRINH.md](docs/QUY_TRINH.md) |
+| Tự gộp PR và chống xung đột | [docs/QUY_TRINH.md](docs/QUY_TRINH.md) |
 | Vì sao chọn như vậy | [docs/QUYET_DINH.md](docs/QUYET_DINH.md) |
 
 ## Trạng thái
@@ -43,6 +43,7 @@ Bốn luồng AI làm song song, mỗi luồng một mảng: đồ họa, gamepl
 | Đồ họa | Sân khấu 3D hình khối, giao diện tối thiểu |
 | Cốt truyện | Một chương mẫu |
 | Hiệu năng | CI, ngân sách dung lượng, đồng hồ khung hình |
+| Tự động hóa | Máy tự gộp PR, bảng tin tiến độ |
 
 ## Ghi chú pháp lý
 

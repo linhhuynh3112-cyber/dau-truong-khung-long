@@ -1,93 +1,88 @@
-# Lời nhắc giao việc cho bốn luồng Codex
+# Giao việc cho bốn luồng Codex theo lịch mỗi giờ
 
-Tài liệu này dành cho chủ dự án. Sao chép các lời nhắc dưới đây vào Codex.
+Tài liệu này dành cho chủ dự án.
 
-## Chuẩn bị một lần
+## Phần kho mã đã lo
 
-1. Kết nối tài khoản GitHub với Codex và cho phép truy cập kho này.
-2. Tạo một môi trường đám mây cho kho, lệnh cài đặt (setup script):
+- Máy tự gộp (`.github/workflows/tu-gop.yml`) xét và gộp PR, không cần ai bấm.
+- `npm run tiendo -- <luồng>` cho mỗi phiên biết phải làm nhiệm vụ nào.
+- `docs/BANG_TIN.md` cho biết PR nào đang mở, PR nào bị từ chối, mỗi luồng tới đâu.
 
-   ```bash
-   npm ci
-   ```
+Phần còn lại là đặt lịch ở phía Codex để mỗi giờ có bốn phiên chạy và mỗi phiên tự mở PR.
 
-3. Để chế độ truy cập mạng của tác tử ở mức tắt. Kho này không cần mạng trong lúc làm việc; bước cài đặt đã tải đủ thư viện.
-4. Trong cài đặt kho trên GitHub: mục Pages, chọn nguồn là GitHub Actions. Nên bật bảo vệ nhánh `main`: bắt buộc qua PR và bắt buộc kiểm tra CI đạt.
+## Cài đặt kho một lần
 
-Codex tự đọc `AGENTS.md` ở gốc kho trước mỗi nhiệm vụ, nên lời nhắc chỉ cần nói luồng nào và làm gì.
+1. Settings → Pages → Source: **GitHub Actions**.
+2. Settings → Actions → General → Workflow permissions: chọn **Read and write permissions**.
+3. Không bật quy tắc bắt buộc người duyệt trên nhánh `main`: máy tự gộp cần gộp được mà không có người duyệt.
 
-## Lời nhắc khởi động
+## Hai cách chạy Codex theo lịch
 
-Mở bốn nhiệm vụ song song, mỗi nhiệm vụ dán một lời nhắc.
+### Cách A — Tác vụ theo lịch trong ứng dụng Codex trên máy tính
 
-### Đồ họa
+Dùng gói ChatGPT sẵn có. Tác vụ chạy trên máy tính của anh/chị, nên máy phải bật và ứng dụng phải mở.
 
-```text
-Bạn thuộc luồng do-hoa của dự án này. Làm đúng trình tự trong AGENTS.md:
-đọc docs/luong/do-hoa.md, docs/tien-do/do-hoa.md, tệp bàn giao mới nhất trong
-docs/ban-giao/do-hoa/ và các yêu cầu gửi cho do-hoa trong docs/yeu-cau/.
-Nhận nhiệm vụ Sẵn sàng có mã nhỏ nhất và làm trọn một nhiệm vụ đó.
-Kết thúc bằng: npm run check đạt, cập nhật tiến độ, viết tệp bàn giao, mở PR.
-```
+1. Tải kho về máy một lần: `git clone https://github.com/linhhuynh3112-cyber/dau-truong-khung-long`.
+2. Cài GitHub CLI và đăng nhập (`gh auth login`) để phiên làm việc đẩy nhánh và mở PR được.
+3. Trong ứng dụng, tạo bốn tác vụ theo lịch, mỗi tác vụ:
+   - dự án: thư mục kho vừa tải;
+   - nơi chạy: **worktree nền mới**, để bốn phiên không dùng chung thư mục;
+   - lịch: mỗi giờ. Nên đặt lệch nhau vài phút: gameplay :00, hiệu năng :03, cốt truyện :06, đồ họa :09;
+   - quyền: cho phép dùng mạng với `git` và `gh`, vì phiên phải đẩy nhánh và mở PR;
+   - lời nhắc: lấy ở mục dưới.
 
-### Gameplay
+### Cách B — Chạy Codex ngay trong GitHub Actions
 
-```text
-Bạn thuộc luồng gameplay của dự án này. Làm đúng trình tự trong AGENTS.md:
-đọc docs/luong/gameplay.md, docs/tien-do/gameplay.md, tệp bàn giao mới nhất trong
-docs/ban-giao/gameplay/ và các yêu cầu gửi cho gameplay trong docs/yeu-cau/.
-Nhận nhiệm vụ Sẵn sàng có mã nhỏ nhất và làm trọn một nhiệm vụ đó.
-Kết thúc bằng: npm run check đạt, cập nhật tiến độ, viết tệp bàn giao, mở PR.
-```
+Không cần máy tính bật. Cần một khóa API của OpenAI lưu trong mục Secrets của kho, và trả tiền theo lượng dùng. Kho chưa có quy trình này; nếu chọn cách B thì cần thêm một tệp quy trình chạy `openai/codex-action` theo lịch cho bốn luồng.
 
-### Cốt truyện
+## Lời nhắc cho tác vụ theo lịch
+
+Bốn lời nhắc giống nhau, chỉ khác tên luồng. Thay `<LUỒNG>` bằng `gameplay`, `hieu-nang`, `cot-truyen` hoặc `do-hoa`.
 
 ```text
-Bạn thuộc luồng cot-truyen của dự án này. Làm đúng trình tự trong AGENTS.md:
-đọc docs/luong/cot-truyen.md, docs/tien-do/cot-truyen.md, tệp bàn giao mới nhất trong
-docs/ban-giao/cot-truyen/ và các yêu cầu gửi cho cot-truyen trong docs/yeu-cau/.
-Nhận nhiệm vụ Sẵn sàng có mã nhỏ nhất và làm trọn một nhiệm vụ đó.
-Kết thúc bằng: npm run check đạt, cập nhật tiến độ, viết tệp bàn giao, mở PR.
+Bạn thuộc luồng <LUỒNG> của kho này. Đây là phiên chạy theo lịch, không có người theo dõi.
+
+1. Chạy: git fetch origin
+2. Chạy: npm ci && npm run tiendo -- <LUỒNG>
+   Lệnh in ra "VIỆC KẾ TIẾP: <MÃ> — <tên>". Đó là nhiệm vụ duy nhất của phiên này.
+   Nếu lệnh báo không có nhiệm vụ nào nhận được, làm theo mục "Khi hết việc" trong AGENTS.md.
+3. Tạo nhánh từ main mới nhất: git switch -c <LUỒNG>/<MÃ>-<mô-tả-ngắn> origin/main
+4. Làm theo AGENTS.md: đọc tệp nhiệm vụ, docs/luong/<LUỒNG>.md, tệp bàn giao mới nhất
+   trong docs/ban-giao/<LUỒNG>/, và các yêu cầu gửi cho <LUỒNG> trong docs/yeu-cau/.
+5. Chỉ sửa tệp thuộc phần sở hữu của <LUỒNG>. Không sửa tệp được bảo vệ trừ khi nhiệm vụ buộc phải sửa.
+6. Khi xong: npm run check phải đạt; đổi Trạng thái trong tệp nhiệm vụ thành Xong;
+   viết tệp bàn giao theo docs/ban-giao/MAU.md.
+7. Commit, đẩy nhánh, và mở PR vào main với tiêu đề đúng mẫu:
+   [<LUỒNG>] <MÃ>: <việc đã làm>
+   Dùng: gh pr create --base main --title "..." --body-file <tệp bàn giao>
+8. Không tự gộp PR. Máy tự gộp của kho sẽ xử lý.
+
+Nếu không hoàn thành được nhiệm vụ trong phiên này: không mở PR dở. Thu hẹp nhiệm vụ theo mục
+"Kết thúc phiên" trong AGENTS.md, hoặc dừng mà không mở PR.
 ```
 
-### Hiệu năng
+## Chỉ định nhiệm vụ bằng tay
+
+Chạy một phiên thường với cùng lời nhắc và thêm một dòng:
 
 ```text
-Bạn thuộc luồng hieu-nang của dự án này. Làm đúng trình tự trong AGENTS.md:
-đọc docs/luong/hieu-nang.md, docs/tien-do/hieu-nang.md, tệp bàn giao mới nhất trong
-docs/ban-giao/hieu-nang/ và các yêu cầu gửi cho hieu-nang trong docs/yeu-cau/.
-Nhận nhiệm vụ Sẵn sàng có mã nhỏ nhất và làm trọn một nhiệm vụ đó.
-Kết thúc bằng: npm run check đạt, cập nhật tiến độ, viết tệp bàn giao, mở PR.
+Lần này làm nhiệm vụ GP-004 thay vì nhiệm vụ mà npm run tiendo in ra.
 ```
 
-## Lời nhắc cho các phiên sau
+## Việc còn lại của chủ dự án
 
-Dùng lại đúng lời nhắc khởi động: mỗi phiên tự đọc bàn giao và tự nhận nhiệm vụ kế tiếp. Muốn chỉ định nhiệm vụ thì thêm một dòng:
+Mở `docs/BANG_TIN.md` trên GitHub, mỗi ngày một hai lần là đủ:
 
-```text
-Lần này làm nhiệm vụ GP-004 thay vì nhiệm vụ có mã nhỏ nhất.
-```
+- Mục **PR đang mở**, dòng "Chờ chủ dự án": xem và gộp tay, hoặc đóng.
+- Mục **Bị từ chối gần đây**: nếu một nhiệm vụ bị từ chối nhiều lần, nhiệm vụ đó quá lớn hoặc mô tả chưa rõ; sửa tệp nhiệm vụ.
+- Mục **Tiến độ**: luồng nào hết việc thì thêm nhiệm vụ hoặc tắt lịch của luồng đó.
 
-## Lời nhắc sửa theo nhận xét
+Chơi thử bản trên GitHub Pages sau mỗi đợt. Cách dừng khẩn cấp nằm ở cuối `docs/QUY_TRINH.md`.
 
-```text
-Bạn thuộc luồng <tên luồng>. PR số <số> của nhiệm vụ <MÃ> cần sửa: <nhận xét>.
-Sửa trên đúng nhánh của PR đó, chạy npm run check, cập nhật tệp bàn giao của nhiệm vụ.
-```
+## Điều cần cân nhắc khi để máy tự gộp
 
-## Nhịp làm việc gợi ý cho chủ dự án
+- Máy chỉ bắt được lỗi máy đo được: kiểu dữ liệu, test, build, dung lượng, phạm vi tệp, một danh sách tên thương hiệu bị cấm. Nó không đánh giá được tranh có đẹp không, lời có hợp với trẻ không, kiến thức khủng long có đúng không.
+- Mỗi lần gộp là một lần bản công khai trên GitHub Pages thay đổi.
+- Bốn phiên mỗi giờ tiêu hạn mức sử dụng Codex liên tục, kể cả khi anh/chị không theo dõi.
 
-1. Mở bốn nhiệm vụ song song bằng bốn lời nhắc.
-2. Khi có PR: xem CI, đọc tệp bàn giao trong PR, mở bản xem thử nếu là thay đổi nhìn thấy được.
-3. Gộp theo thứ tự ở `docs/QUY_TRINH.md`. PR nào xung đột sau khi gộp PR khác thì yêu cầu luồng đó cập nhật nhánh.
-4. Trả lời các câu hỏi trong mục "Cần chủ dự án quyết định" vào `docs/QUYET_DINH.md`.
-5. Chơi thử bản trên GitHub Pages, rồi mở đợt kế tiếp.
-
-Nên gộp xong một đợt rồi mới mở đợt mới cho cùng một luồng, để phiên sau đọc được bàn giao của phiên trước.
-
-## Khi một luồng cần mạng
-
-Hai trường hợp có thể cần bật mạng có giới hạn cho riêng một nhiệm vụ:
-
-- Cốt truyện tra cứu dữ kiện khoa học cho thẻ kiến thức (CT-004). Nếu không bật mạng, dữ kiện được đánh dấu cần kiểm chứng và chủ dự án đối chiếu sau.
-- Hiệu năng cài trình duyệt cho kiểm thử tự động (HN-001, HN-003), nếu bước cài đặt chưa tải sẵn.
+Vì vậy nên chạy thử vài giờ có theo dõi trước khi để chạy qua đêm.

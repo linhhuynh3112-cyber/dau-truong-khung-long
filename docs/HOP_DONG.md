@@ -100,7 +100,7 @@ Quy ước tài nguyên 3D:
 
 ## 6. Cốt truyện và nội dung (`content/`, chủ: cot-truyen)
 
-- `content/strings/vi.json`: mọi chữ trên giao diện. Khóa dạng `nhóm.tên`. Tham số viết `{ten}`.
+- `content/strings/`: mọi chữ trên giao diện. Khóa dạng `nhóm.tên`, tham số viết `{ten}`. Mỗi luồng thêm khóa vào `<luồng>.vi.json` của mình; `vi.json` thuộc cot-truyen và nạp sau cùng, nên khóa trùng thì lời trong `vi.json` thắng. Hai tệp theo luồng không được có khóa trùng nhau; `npm run validate` kiểm tra.
 - `content/story/chapters/NN-ten.json`: một chương. Khuôn ở `StoryChapter` trong `src/story/loader.ts`.
 - `luc` của một cảnh: `truoc_tran`, `sau_tran_thang`, `sau_tran_thua`. Thêm giá trị mới là đổi hợp đồng.
 - `theBai` chỉ chứa mã lá có trong `data/cards.json`. `npm run validate` kiểm tra điều này.
@@ -117,6 +117,7 @@ Quy ước tài nguyên 3D:
 
 1. Ưu tiên **thêm**: trường mới tùy chọn, sự kiện mới, khóa mới. Bên nhận cũ vẫn chạy.
 2. **Đổi tên, đổi nghĩa, xóa** chỉ làm khi có mục trong `docs/QUYET_DINH.md`.
-3. PR đổi hợp đồng có tiêu đề `[hop-dong] <luồng> <MÃ>: …`, sửa cùng lúc: kiểu dữ liệu, tài liệu này, và mọi chỗ dùng để `npm run check` vẫn đạt.
+3. PR đổi tên, đổi nghĩa hoặc xóa có tiêu đề `[hop-dong] [<luồng>] <MÃ>: …`, sửa cùng lúc kiểu dữ liệu và mọi chỗ dùng để `npm run check` vẫn đạt. Máy tự gộp không gộp PR loại này.
 4. Nếu chỗ dùng nằm trong phần của luồng khác, PR được phép sửa tối thiểu cho biên dịch được, và phải kèm tệp yêu cầu trong `docs/yeu-cau/` báo cho luồng đó.
-5. Chủ dự án duyệt mọi PR `[hop-dong]`.
+5. Chủ dự án gộp tay mọi PR `[hop-dong]` và cập nhật tài liệu này.
+6. Thay đổi kiểu "thêm" nằm trọn trong phần của một luồng thì đi như PR thường và được tự gộp. Mã nguồn (`src/rules/types.ts`) là bản chính; các bảng trong tài liệu này có thể chậm hơn mã.

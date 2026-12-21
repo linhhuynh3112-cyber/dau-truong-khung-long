@@ -1,67 +1,100 @@
-# Quy trình làm việc song song
+# Quy trình làm việc song song và tự gộp
 
-Bốn luồng AI làm cùng lúc trên một kho mã. Quy trình này tồn tại để bốn luồng không giẫm chân nhau và để chủ dự án duyệt nhanh.
+Bốn luồng AI chạy theo lịch mỗi giờ, mỗi phiên mở một PR, và một máy trong GitHub Actions tự gộp PR. Chủ dự án chỉ xử lý các PR bị giữ lại và các quyết định.
 
-## Vòng đời một nhiệm vụ
+## Một giờ diễn ra thế nào
 
-1. **Nhận việc.** Đọc các tệp nêu trong `AGENTS.md`, chọn nhiệm vụ Sẵn sàng có mã nhỏ nhất của luồng mình.
-2. **Tạo nhánh** từ `main` mới nhất: `<luồng>/<MÃ>-<mô-tả-ngắn>`. Ví dụ `gameplay/GP-002-ky-nang-khi-xuat-hien`.
-3. **Đánh dấu Đang làm** trong `docs/tien-do/<luồng>.md` ngay ở commit đầu tiên.
-4. **Làm việc** trong phần sở hữu của luồng. Việc cần luồng khác thì viết yêu cầu vào `docs/yeu-cau/`.
-5. **Tự kiểm tra:** `npm run check` đạt. Thay đổi nhìn thấy được thì mở `npm run dev` và thử bằng tay hoặc bằng `?tudong=12`.
-6. **Ghi lại:** cập nhật tiến độ thành Chờ duyệt, viết tệp bàn giao.
-7. **Mở PR** vào `main` theo mẫu. Tiêu đề: `[<luồng>] <MÃ>: <việc đã làm>`.
-8. **Chủ dự án duyệt và gộp.** Sau khi gộp, phiên kế tiếp của luồng đổi trạng thái thành Xong.
+| Phút | Việc |
+| --- | --- |
+| :00 | Bốn phiên Codex bắt đầu từ `main` mới nhất, mỗi phiên nhận một nhiệm vụ của luồng mình |
+| khi xong | Mỗi phiên mở một PR vào `main` |
+| ngay khi có PR, và các phút :07, :22, :37, :52 | Máy tự gộp chạy: xét, gộp thử, kiểm tra, gộp hoặc từ chối, lần lượt từng PR |
+| sau mỗi lần gộp | Bản mới được triển khai lên GitHub Pages; `docs/BANG_TIN.md` được cập nhật |
+| :00 giờ sau | Bốn phiên mới bắt đầu từ `main` đã có kết quả giờ trước |
+
+Một phiên chưa xong khi giờ sau bắt đầu thì không sao: phiên mới của cùng luồng sẽ nhận nhiệm vụ khác hoặc trùng nhiệm vụ. Nếu trùng, PR đến sau sẽ xung đột ở tệp nhiệm vụ và bị máy đóng. Để tránh lãng phí, đặt lịch thưa hơn cho luồng nào thường chạy lâu hơn một giờ.
+
+## Năm lớp chống xung đột
+
+1. **Mỗi tệp một chủ.** Bản đồ sở hữu ở `.github/so-huu.json`. Hai luồng không bao giờ được sửa cùng một tệp, nên không thể xung đột khi gộp.
+2. **Không còn tệp dùng chung.** Tiến độ tách thành mỗi nhiệm vụ một tệp; lời tiếng Việt tách theo luồng; sổ tài nguyên tách theo thư mục; bàn giao và yêu cầu luôn là tệp mới.
+3. **Máy kiểm tra phạm vi.** PR chạm tệp ngoài phần của luồng hoặc tệp được bảo vệ không được tự gộp.
+4. **Gộp lần lượt, thử trước khi gộp.** Máy gộp từng PR một. Trước khi gộp, nó ghép PR với `main` hiện tại và chạy `npm run check` trên bản đã ghép. Hai PR riêng thì đạt nhưng ghép lại thì hỏng sẽ bị bắt ở đây.
+5. **Bắt đầu từ `main` mới.** Mỗi phiên tạo nhánh từ `origin/main` mới nhất. PR bị xung đột không được sửa tại chỗ mà bị đóng; phiên sau làm lại trên nền mới.
+
+Lớp 1 đến 3 ngăn xung đột về tệp. Lớp 4 ngăn xung đột về nghĩa. Lớp 5 dọn những gì còn sót.
+
+## Máy tự gộp quyết định thế nào
+
+```mermaid
+flowchart TD
+  A[PR đang mở vào main] --> B{Nháp, từ kho khác,<br/>hoặc có nhãn giu-lai?}
+  B -- có --> Z[Bỏ qua]
+  B -- không --> C{Tiêu đề đúng mẫu,<br/>không phải hop-dong?}
+  C -- không --> H[Nhãn cho-chu-du-an<br/>chờ người]
+  C -- có --> D{Chỉ sửa tệp của luồng,<br/>không chạm tệp bảo vệ?}
+  D -- không --> H
+  D -- có --> E{PR cũ nhất của luồng?}
+  E -- không --> W[Chờ lượt sau]
+  E -- có --> F[Ghép với main hiện tại]
+  F -- xung đột --> X[Đóng PR, ghi lý do<br/>vào BANG_TIN]
+  F -- sạch --> G[npm ci và npm run check]
+  G -- trượt --> X
+  G -- đạt --> M[Gộp kiểu squash,<br/>triển khai Pages]
+```
+
+Thứ tự giữa các luồng trong một lượt: gameplay, hieu-nang, cot-truyen, do-hoa. Luồng đứng trước được gộp trước, luồng đứng sau được thử trên nền đã có thay đổi của luồng trước.
+
+## Nhãn trên PR
+
+| Nhãn | Ai gắn | Ý nghĩa |
+| --- | --- | --- |
+| `cho-chu-du-an` | Máy | PR cần người xem. Gộp tay, hoặc gỡ nhãn để máy xét lại |
+| `tu-gop-tu-choi` | Máy | PR đã bị đóng vì xung đột hoặc trượt kiểm tra |
+| `giu-lai` | Chủ dự án | Yêu cầu máy không đụng tới PR này |
 
 ## Trạng thái nhiệm vụ
 
+Mỗi nhiệm vụ là một tệp `docs/tien-do/<luồng>/<MÃ>.md`.
+
 | Trạng thái | Ý nghĩa |
 | --- | --- |
-| Sẵn sàng | Đủ thông tin, không bị chặn, chưa ai làm |
-| Đang làm | Đã có nhánh, chưa mở PR |
-| Chờ duyệt | Đã mở PR |
-| Xong | PR đã gộp vào `main` |
-| Bị chặn | Chờ luồng khác hoặc chờ chủ dự án quyết định; ghi rõ chờ gì |
+| Sẵn sàng | Chưa làm. Nhận được khi mọi nhiệm vụ ở dòng Phụ thuộc đã Xong và chưa có PR đang mở |
+| Xong | PR của nhiệm vụ đã được gộp vào `main` |
+| Bị chặn | Chờ chủ dự án quyết định; ghi rõ chờ gì |
 | Hoãn | Chủ dự án quyết định chưa làm |
 
-## Quy ước commit và PR
+"Đang làm" và "chờ gộp" không ghi trong tệp: chúng được suy ra từ các PR đang mở và hiện trong `docs/BANG_TIN.md`.
 
-- Commit viết tiếng Việt, mở đầu bằng mã nhiệm vụ: `GP-002: thêm kỹ năng Tiếng gầm và test`.
-- Một PR chỉ chứa một nhiệm vụ. Mục tiêu dưới 400 dòng thay đổi, không tính dữ liệu và tài nguyên.
-- PR không sửa tệp ngoài phần sở hữu của luồng. CI sẽ chạy `npm run check`.
-- Trước khi mở PR, gộp `main` mới nhất vào nhánh và chạy lại `npm run check`.
+## Quy ước
 
-## Tránh xung đột
-
-- **Tiến độ và bàn giao tách theo luồng.** Mỗi luồng chỉ sửa tệp tiến độ và thư mục bàn giao của mình, nên hai luồng không bao giờ sửa cùng một tệp ghi chép.
-- **Tệp bàn giao và tệp yêu cầu là tệp mới,** không sửa tệp cũ của người khác.
-- **`content/strings/vi.json`:** thêm khóa mới vào cuối nhóm tiền tố của mình (`stage.`, `log.`, `story.`…). Không sắp xếp lại, không đổi định dạng cả tệp.
-- **`data/cards.json`:** chỉ `gameplay` sửa. `do-hoa` cần điền `moHinh`, `tranh` thì gửi yêu cầu kèm danh sách mã lá và đường dẫn.
-- **`src/main.ts`:** tệp nối dây, thuộc chủ dự án. Cần nối thêm mô-đun thì gửi yêu cầu, hoặc nêu rõ trong PR để chủ dự án quyết định.
-- Gặp xung đột khi gộp `main`: giữ nguyên thay đổi của luồng khác ở phần của họ, chỉ giải quyết ở phần của mình. Không chắc thì dừng và ghi vào bàn giao.
+- Nhánh: `<luồng>/<MÃ>-<mô-tả-ngắn>`.
+- Tiêu đề PR: `[<luồng>] <MÃ>: <việc đã làm>`. Máy đọc tiêu đề để biết luồng; sai mẫu thì PR bị giữ.
+- Commit viết tiếng Việt, mở đầu bằng mã nhiệm vụ.
+- Một PR một nhiệm vụ, mục tiêu dưới 400 dòng thay đổi không tính dữ liệu và tài nguyên. PR nhỏ ít khi trượt ở bước gộp thử.
 
 ## Yêu cầu liên luồng
 
-Khi cần luồng khác làm gì đó, tạo tệp `docs/yeu-cau/<NĂM-THÁNG-NGÀY>-<từ>-gui-<đến>-<mô-tả>.md` theo mẫu trong `docs/yeu-cau/README.md`. Luồng nhận đọc thư mục này đầu mỗi phiên, biến yêu cầu thành nhiệm vụ trong bảng tiến độ của mình và ghi mã nhiệm vụ vào tệp yêu cầu.
-
-## Đổi hợp đồng
-
-Hợp đồng là những chỗ nhiều luồng cùng dựa vào: kiểu dữ liệu, sự kiện, khuôn tệp. Quy trình đổi nằm ở cuối `docs/HOP_DONG.md`. Tóm tắt: ưu tiên thêm, tránh đổi tên và xóa; PR đổi hợp đồng có tiêu đề bắt đầu bằng `[hop-dong]`; chủ dự án phải duyệt.
+Khi cần luồng khác làm gì đó, tạo tệp trong `docs/yeu-cau/` theo mẫu ở `docs/yeu-cau/README.md`. Luồng nhận đọc thư mục này đầu mỗi phiên, tạo tệp nhiệm vụ mới trong phần của mình và ghi mã vào tệp yêu cầu.
 
 ## Việc của chủ dự án
 
-- Duyệt và gộp PR. Thứ tự gợi ý khi nhiều PR chờ: `[hop-dong]` trước, rồi `gameplay`, `hieu-nang`, `cot-truyen`, `do-hoa`.
-- Trả lời các mục "Cần chủ dự án quyết định" trong tệp bàn giao và ghi kết quả vào `docs/QUYET_DINH.md`.
-- Cập nhật mốc lớn trong `docs/TIEN_DO.md`.
-- Chơi thử bản trên GitHub Pages sau mỗi đợt gộp.
+- Xem `docs/BANG_TIN.md`: PR nào đang chờ mình, PR nào bị từ chối, mỗi luồng tới đâu.
+- Xử lý PR có nhãn `cho-chu-du-an`: gộp tay, yêu cầu sửa, hoặc đóng.
+- Trả lời mục "Cần chủ dự án quyết định" trong các tệp bàn giao, ghi vào `docs/QUYET_DINH.md`.
+- Chơi thử bản trên GitHub Pages. Thấy bản lỗi thì hoàn lại commit gây lỗi trên GitHub (nút Revert của PR đó).
+
+## Dừng khẩn cấp
+
+- **Dừng tự gộp:** sửa `.github/so-huu.json`, đặt `tuGop.bat` thành `false`. PR vẫn mở, không PR nào được gộp.
+- **Dừng một PR:** gắn nhãn `giu-lai`.
+- **Dừng các phiên AI:** tắt lịch chạy ở phía Codex.
 
 ## Định nghĩa "xong"
 
-Một nhiệm vụ xong khi đủ cả sáu điều:
-
-1. Đạt tiêu chí ghi trong dòng nhiệm vụ.
-2. `npm run check` đạt.
+1. Đạt tiêu chí ghi trong tệp nhiệm vụ.
+2. `npm run check` đạt trên bản đã ghép với `main`.
 3. Không sửa tệp ngoài phần sở hữu.
 4. Không vi phạm mục an toàn và pháp lý của `AGENTS.md`.
-5. Tiến độ đã cập nhật và có tệp bàn giao.
+5. Tệp nhiệm vụ ghi Xong và có tệp bàn giao.
 6. PR đã được gộp.

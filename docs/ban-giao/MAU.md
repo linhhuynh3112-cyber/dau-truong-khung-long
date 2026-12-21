@@ -3,7 +3,7 @@
 - **Luồng:** <do-hoa | gameplay | cot-truyen | hieu-nang>
 - **Ngày:** <NĂM-THÁNG-NGÀY>
 - **Nhánh / PR:** <tên nhánh>, <số PR hoặc "chưa mở">
-- **Trạng thái nhiệm vụ:** <Chờ duyệt | Đang làm | Bị chặn>
+- **Trạng thái nhiệm vụ:** <Xong, chờ máy gộp | Xong một phần, phần còn lại ở <MÃ mới> | PR sẽ chờ chủ dự án vì chạm tệp được bảo vệ>
 
 ## Đã làm
 

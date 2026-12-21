@@ -1,4 +1,4 @@
-<!-- Tiêu đề PR: [<luồng>] <MÃ>: <việc đã làm>. Đổi hợp đồng thì thêm [hop-dong] ở đầu. -->
+<!-- Tiêu đề PR phải đúng mẫu: [<luồng>] <MÃ>: <việc đã làm>. Máy tự gộp đọc tiêu đề này. Đổi hợp đồng thì thêm [hop-dong] ở đầu; PR đó sẽ chờ chủ dự án. -->
 
 ## Nhiệm vụ
 
@@ -21,12 +21,12 @@
 ## Tự kiểm
 
 - [ ] `npm run check` đạt
-- [ ] Chỉ sửa tệp trong phần sở hữu của luồng (ngoại lệ đã nêu rõ ở trên)
+- [ ] Chỉ sửa tệp trong phần sở hữu của luồng (chạm tệp được bảo vệ thì PR sẽ chờ chủ dự án)
 - [ ] Sửa `src/rules/` thì có test đi kèm
 - [ ] Chữ hiển thị nằm trong `content/`, không viết cứng trong mã
-- [ ] Tài nguyên mới có dòng trong `public/assets/NGUON_TAI_NGUYEN.md`
+- [ ] Tài nguyên mới có dòng trong `NGUON.md` của thư mục
 - [ ] Không vi phạm mục an toàn cho trẻ em và pháp lý của `AGENTS.md`
-- [ ] Đã cập nhật `docs/tien-do/<luồng>.md` và viết tệp bàn giao
+- [ ] Tệp nhiệm vụ `docs/tien-do/<luồng>/<MÃ>.md` đã ghi Xong và có tệp bàn giao
 
 ## Cần chủ dự án quyết định
 

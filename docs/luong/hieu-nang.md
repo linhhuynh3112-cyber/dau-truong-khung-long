@@ -8,7 +8,9 @@ Game mở nhanh và chạy 30 khung hình mỗi giây trên điện thoại tầ
 
 ## Phần sở hữu
 
-`src/perf/`, `tools/check-budget.mjs`, `tools/tien-do.mjs`, `vite.config.ts`, `tsconfig.json`, `package.json`, `.github/workflows/`.
+Tự gộp được: `src/perf/` (trừ `budget.json`), `tools/perf/`, `tools/check-budget.mjs`, `vite.config.ts`, `tsconfig.json`, `content/strings/hieu-nang.vi.json`.
+
+Thuộc trách nhiệm của bạn nhưng là tệp được bảo vệ, PR chạm vào sẽ chờ chủ dự án gộp: `package.json`, `package-lock.json`, `.github/workflows/`, `src/perf/budget.json`. Gom các thay đổi loại này vào ít PR nhất có thể, và đặt công cụ mới ở `tools/perf/` (chạy bằng `node tools/perf/<tên>.mjs`) để không phải sửa `package.json`.
 
 ## Ngân sách hiện hành (`src/perf/budget.json`)
 
@@ -22,14 +24,14 @@ Game mở nhanh và chạy 30 khung hình mỗi giây trên điện thoại tầ
 | Khung hình mỗi giây | 30 trên điện thoại tầm trung | Chưa đo |
 | Tốc độ mô phỏng | Chưa đặt | 535 ván mỗi giây trên máy 2 nhân |
 
-Bạn là luồng duy nhất được đổi các giới hạn này. Mỗi lần đổi ghi lý do vào `docs/QUYET_DINH.md`.
+Bạn là luồng duy nhất được đề xuất đổi các giới hạn này. `budget.json` là tệp được bảo vệ: PR đổi giới hạn sẽ chờ chủ dự án, kèm lý do và số đo trong bàn giao.
 
 ## Cách làm việc
 
 - **Đo trước, tối ưu sau.** Mỗi nhiệm vụ tối ưu ghi số đo trước và sau vào PR và tệp bàn giao, kèm cách đo để người khác đo lại được.
 - Dùng các tham số có sẵn: `?fps=1` hiện khung hình, số lệnh vẽ, số tam giác; `?tudong=N` cho máy chơi thay người; `?nhanh=1` bỏ hoạt cảnh; `?seed=N` cố định ván.
 - Tối ưu nằm trong phần của luồng khác (`src/stage`, `src/rules`, `src/ui`) thì gửi yêu cầu kèm số đo và đề xuất cụ thể. Bạn không tự sửa mã của họ, trừ thay đổi cấu hình build thuộc phần của bạn.
-- Thêm thư viện phát triển (`devDependencies`) được phép khi cần cho kiểm thử, nhưng phải ghi vào `docs/QUYET_DINH.md`. Thư viện chạy trong trình duyệt thì cần chủ dự án duyệt.
+- Thêm thư viện, kể cả thư viện phát triển, là sửa `package.json`: PR sẽ chờ chủ dự án. Nêu rõ lý do và tên thư viện trong bàn giao.
 - Thay đổi CI phải giữ cho `npm run check` chạy tại máy cho ra cùng kết quả với CI.
 - Môi trường của bạn thường không có mạng trong lúc làm việc: mọi thứ cần cài phải nằm trong `package.json` để bước cài đặt lấy về.
 

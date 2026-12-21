@@ -1,0 +1,79 @@
+{
+  "ghiChu": "Bản đồ sở hữu mà máy tự gộp dùng. Bảng trong AGENTS.md phải khớp với tệp này. Chỉ chủ dự án sửa.",
+  "tuGop": {
+    "bat": true,
+    "thuTu": [
+      "gameplay",
+      "hieu-nang",
+      "cot-truyen",
+      "do-hoa"
+    ]
+  },
+  "tienTo": {
+    "gameplay": "GP",
+    "do-hoa": "DH",
+    "cot-truyen": "CT",
+    "hieu-nang": "HN"
+  },
+  "luong": {
+    "do-hoa": [
+      "src/stage/**",
+      "src/ui/**",
+      "public/assets/models/**",
+      "public/assets/art/**",
+      "docs/my-thuat/**",
+      "index.html",
+      "content/strings/do-hoa.vi.json"
+    ],
+    "gameplay": [
+      "src/rules/**",
+      "src/ai/**",
+      "data/**",
+      "tools/sim.ts",
+      "tools/validate-data.ts",
+      "content/strings/gameplay.vi.json"
+    ],
+    "cot-truyen": [
+      "content/story/**",
+      "content/handbook/**",
+      "content/*.md",
+      "content/strings/vi.json",
+      "src/story/**",
+      "public/assets/audio/**"
+    ],
+    "hieu-nang": [
+      "src/perf/**",
+      "tools/perf/**",
+      "tools/check-budget.mjs",
+      "vite.config.ts",
+      "tsconfig.json",
+      "content/strings/hieu-nang.vi.json"
+    ]
+  },
+  "moiLuong": [
+    "docs/tien-do/{luong}/**",
+    "docs/ban-giao/{luong}/**",
+    "docs/yeu-cau/**"
+  ],
+  "baoVe": [
+    ".github/**",
+    "AGENTS.md",
+    "README.md",
+    "package.json",
+    "package-lock.json",
+    "tools/tu-gop/**",
+    "docs/GDD.md",
+    "docs/HOP_DONG.md",
+    "docs/QUY_TRINH.md",
+    "docs/QUYET_DINH.md",
+    "docs/LOI_NHAC_CODEX.md",
+    "docs/KIEN_TRUC.md",
+    "docs/TIEN_DO.md",
+    "docs/BANG_TIN.md",
+    "docs/luong/**",
+    "src/main.ts",
+    "src/data.ts",
+    "src/i18n.ts",
+    "src/perf/budget.json"
+  ]
+}

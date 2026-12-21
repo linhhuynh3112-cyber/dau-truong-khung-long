@@ -8,9 +8,9 @@ Một câu chuyện ngắn, ấm áp, dẫn trẻ đi qua năm vùng ứng với
 
 ## Phần sở hữu
 
-`content/`, `src/story/`, `public/assets/audio/`.
+`content/story/`, `content/handbook/`, các tệp `.md` ngay trong `content/`, `content/strings/vi.json`, `src/story/`, `public/assets/audio/`.
 
-Bạn cũng là người duy nhất được sửa lời của các khóa đã có trong `content/strings/vi.json`.
+Bạn là người giữ câu chữ của cả game. Các luồng khác thêm lời vào tệp `content/strings/<luồng>.vi.json` của họ; bạn không sửa các tệp đó. Muốn chỉnh một câu của họ, đặt lại đúng khóa ấy trong `content/strings/vi.json`: tệp này nạp sau cùng nên lời của bạn thắng.
 
 ## Người đọc của bạn
 

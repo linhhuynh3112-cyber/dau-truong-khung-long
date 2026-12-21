@@ -8,14 +8,14 @@ Lá bài trên tay là 2D. Khi lá khủng long chạm bàn, một khủng long 
 
 ## Phần sở hữu
 
-`src/stage/`, `src/ui/`, `public/assets/models/`, `public/assets/art/`, `docs/my-thuat/`, `index.html`.
+`src/stage/`, `src/ui/`, `public/assets/models/`, `public/assets/art/`, `docs/my-thuat/`, `index.html`, `content/strings/do-hoa.vi.json`.
 
 ## Điều kiện làm việc cần biết
 
 - Môi trường của bạn thường **không có mạng** và **không vẽ được ảnh**. Vì vậy:
   - Hình 3D ở giai đoạn này dựng bằng mã (hình học Three.js) theo năm bộ xương. Mô hình glTF sẽ do chủ dự án cung cấp sau; việc của bạn là làm sẵn đường nạp và quy ước.
   - Tranh 2D do chủ dự án tạo bằng công cụ vẽ bên ngoài. Việc của bạn là viết bản mô tả cho từng tranh vào `docs/my-thuat/` và dựng khung lá bài bằng CSS, SVG.
-- Không tải tài nguyên từ nguồn ngoài. Tài nguyên nào vào kho cũng phải có dòng trong `public/assets/NGUON_TAI_NGUYEN.md`.
+- Không tải tài nguyên từ nguồn ngoài. Tài nguyên nào vào kho cũng phải có dòng trong `NGUON.md` của thư mục đó.
 
 ## Cách làm việc
 
@@ -23,7 +23,7 @@ Lá bài trên tay là 2D. Khi lá khủng long chạm bàn, một khủng long 
 - Giữ nguyên giao diện `Stage` ở `docs/HOP_DONG.md` mục 5. Đổi nó là đổi hợp đồng.
 - Mọi hoạt cảnh phải kết thúc tức thì khi `speed = 0` và phải bỏ qua được bằng một lần chạm.
 - Tổng hoạt cảnh của một đòn tấn công không quá 3 giây.
-- Chữ trên màn hình lấy qua `t('khóa')`. Cần chữ mới thì thêm khóa vào `content/strings/vi.json`.
+- Chữ trên màn hình lấy qua `t('khóa')`. Cần chữ mới thì thêm khóa vào `content/strings/do-hoa.vi.json`.
 - Vùng chạm tối thiểu 48 điểm ảnh, chữ tối thiểu cỡ 16 trên lá bài phóng to, 11 trên nhãn phụ.
 - Mỗi nhóm khủng long nhận ra được bằng cả màu lẫn biểu tượng.
 - Thử trên ba cỡ khung: 400×820 (điện thoại dọc), 820×400 (điện thoại ngang), 1100×820 (máy tính bảng).

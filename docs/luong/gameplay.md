@@ -8,7 +8,7 @@ Bộ luật đúng với `docs/GDD.md` mục 2 đến 5, đủ 30 khủng long v
 
 ## Phần sở hữu
 
-`src/rules/`, `src/ai/`, `data/`, `tools/sim.ts`, `tools/validate-data.ts`.
+`src/rules/`, `src/ai/`, `data/`, `tools/sim.ts`, `tools/validate-data.ts`, `content/strings/gameplay.vi.json`.
 
 ## Cách làm việc
 
@@ -17,7 +17,7 @@ Bộ luật đúng với `docs/GDD.md` mục 2 đến 5, đủ 30 khủng long v
 - Kỹ năng hoặc lá hỗ trợ lập trình xong thì đổi `daLapTrinh` thành `true` trong `data/cards.json`.
 - Mọi thay đổi con số trong `data/` phải kèm kết quả `npm run sim -- 2000` trước và sau, ghi trong PR và trong tệp bàn giao.
 - Cần giao diện, hoạt cảnh hay lời thoại mới thì phát thêm `GameEvent` và gửi yêu cầu cho luồng liên quan. Không tự sửa `src/ui` hay `src/stage`.
-- Sự kiện mới là thay đổi hợp đồng kiểu "thêm": cập nhật bảng ở `docs/HOP_DONG.md` mục 3 trong cùng PR.
+- Sự kiện mới là thay đổi kiểu "thêm" nên được tự gộp. Ghi chú thích ngay tại kiểu `GameEvent` trong `src/rules/types.ts` và nêu trong bàn giao; bảng ở `docs/HOP_DONG.md` do chủ dự án cập nhật sau.
 
 ## Ngưỡng cân bằng (GDD mục 11)
 

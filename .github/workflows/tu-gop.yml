@@ -1,0 +1,160 @@
+name: Tự gộp PR
+
+# Mỗi lần chạy xử lý MỘT PR: gộp thử với main mới nhất, chạy npm run check, rồi gộp hoặc đóng.
+# Còn PR khác thì tự gọi lần chạy kế tiếp. Nhờ vậy các PR được gộp lần lượt, không bao giờ song song.
+#
+# An toàn:
+# - Dùng pull_request_target nên định nghĩa quy trình luôn lấy từ main, không lấy từ PR.
+# - Việc "chon", "gop", "bang-tin" có quyền ghi nhưng chỉ chạy mã của main.
+# - Việc "thu" chạy mã của PR nhưng chỉ có quyền đọc và không giữ thông tin đăng nhập.
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review, unlabeled]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: tu-gop
+  cancel-in-progress: false
+
+jobs:
+  chon:
+    name: Chọn PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    outputs:
+      so: ${{ steps.chon.outputs.so }}
+      sha: ${{ steps.chon.outputs.sha }}
+      main: ${{ steps.chon.outputs.main }}
+      con: ${{ steps.chon.outputs.con }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - id: chon
+        run: node tools/tu-gop/chon.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  thu:
+    name: Gộp thử và kiểm tra
+    needs: chon
+    if: needs.chon.outputs.so != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      ket-qua: ${{ steps.ket.outputs.ket-qua }}
+    env:
+      SO: ${{ needs.chon.outputs.so }}
+      SHA: ${{ needs.chon.outputs.sha }}
+      MAIN: ${{ needs.chon.outputs.main }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.chon.outputs.main }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Gộp thử PR vào main
+        id: gop
+        run: |
+          git config user.name "tu-gop"
+          git config user.email "tu-gop@users.noreply.github.com"
+          git fetch --quiet origin "pull/${SO}/head"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$SHA" ]; then
+            echo "trang=doi" >> "$GITHUB_OUTPUT"
+          elif git merge --no-ff --no-edit "$SHA"; then
+            echo "trang=sach" >> "$GITHUB_OUTPUT"
+          else
+            echo "trang=xung-dot" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v6
+        if: steps.gop.outputs.trang == 'sach'
+        with:
+          node-version: 22
+      - name: Kiểm tra bản đã gộp
+        id: check
+        if: steps.gop.outputs.trang == 'sach'
+        continue-on-error: true
+        run: |
+          npm ci
+          npm run check
+      - name: Kết quả
+        id: ket
+        if: always()
+        env:
+          TRANG: ${{ steps.gop.outputs.trang }}
+          CHECK: ${{ steps.check.outcome }}
+        run: |
+          if [ "$TRANG" = "xung-dot" ]; then kq="xung-dot"
+          elif [ "$TRANG" = "sach" ] && [ "$CHECK" = "success" ]; then kq="dat"
+          elif [ "$TRANG" = "sach" ] && [ "$CHECK" = "failure" ]; then kq="truot"
+          else kq="bo-qua"; fi
+          echo "ket-qua=$kq" >> "$GITHUB_OUTPUT"
+          echo "Kết quả gộp thử PR #$SO: $kq"
+
+  gop:
+    name: Gộp hoặc đóng
+    needs: [chon, thu]
+    if: always() && needs.chon.outputs.so != '' && needs.thu.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node tools/tu-gop/gop.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SO: ${{ needs.chon.outputs.so }}
+          SHA: ${{ needs.chon.outputs.sha }}
+          MAIN: ${{ needs.chon.outputs.main }}
+          KET_QUA: ${{ needs.thu.outputs.ket-qua }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+  bang-tin:
+    name: Cập nhật bảng tin
+    needs: [chon, thu, gop]
+    if: always() && needs.chon.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node tools/tu-gop/bang-tin.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Còn PR thì chạy tiếp
+        if: needs.chon.outputs.con != '' && needs.chon.outputs.con != '0'
+        run: gh workflow run tu-gop.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

@@ -63,10 +63,34 @@ check(
 );
 
 // --- Lời thoại giao diện --------------------------------------------------
-const strings = JSON.parse(readFileSync(join(root, 'content/strings/vi.json'), 'utf8')) as Record<string, string>;
-for (const [key, value] of Object.entries(strings)) {
-  check(typeof value === 'string' && value.trim().length > 0, `vi.json: khóa "${key}" trống`);
+const stringDir = join(root, 'content/strings');
+const streamKeys = new Map<string, string>();
+for (const name of readdirSync(stringDir).filter((f) => f.endsWith('.json'))) {
+  const strings = JSON.parse(readFileSync(join(stringDir, name), 'utf8')) as Record<string, string>;
+  for (const [key, value] of Object.entries(strings)) {
+    check(typeof value === 'string' && value.trim().length > 0, `${name}: khóa "${key}" trống`);
+    check(/^[a-zA-Z0-9_.-]+$/.test(key), `${name}: khóa "${key}" có ký tự lạ`);
+    // vi.json được phép trùng khóa để chỉnh câu chữ; các tệp theo luồng thì không được trùng nhau.
+    if (name === 'vi.json') continue;
+    check(!streamKeys.has(key), `${name}: khóa "${key}" đã có trong ${streamKeys.get(key)}`);
+    streamKeys.set(key, name);
+  }
 }
+
+// --- Nội dung không được nhắc tới thương hiệu khác (AGENTS.md, mục an toàn và pháp lý) -----
+const banned = /jurassic|indominus|indoraptor|pok[eé]mon|yu-?gi-?oh|digimon|disney|marvel|godzilla/i;
+const scan = (dir: string) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) scan(path);
+    else if (/\.(json|md)$/.test(entry.name)) {
+      const hit = banned.exec(readFileSync(path, 'utf8'));
+      check(!hit, `${path.slice(root.length + 1)}: nhắc tới thương hiệu khác ("${hit?.[0]}")`);
+    }
+  }
+};
+scan(join(root, 'content'));
+scan(join(root, 'data'));
 
 // --- Cốt truyện -----------------------------------------------------------
 const chapterDir = join(root, 'content/story/chapters');
