@@ -50,3 +50,5 @@ Bốn luồng AI làm song song, mỗi luồng một mảng: đồ họa, gamepl
 - Kho chưa có giấy phép mã nguồn mở. Mọi quyền được bảo lưu cho đến khi chủ dự án chọn giấy phép (xem `docs/QUYET_DINH.md`, QĐ-005).
 - Dự án không liên quan tới Jurassic World, Jurassic Park, Yu-Gi-Oh! hay bất kỳ thương hiệu nào. Game chỉ dùng các loài có thật và sáng tạo riêng.
 - Game không thu thập dữ liệu người chơi.
+
+<!-- thử máy tự gộp: dòng này không được vào main -->
