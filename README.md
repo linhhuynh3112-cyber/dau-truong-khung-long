@@ -4,9 +4,9 @@ Game thẻ bài khủng long bằng tiếng Việt cho học sinh tiểu học. 
 
 **Chơi thử:** https://linhhuynh3112-cyber.github.io/dau-truong-khung-long/
 
-![Bản khung 0.1](docs/anh/ban-khung-0.1.png)
+![Bản khung 0.2](docs/anh/ban-khung-0.2.png)
 
-Đây là bản khung 0.1: luật lõi chạy được, hình 3D còn là khối tạm. Tên game là tên tạm.
+Đây là bản khung 0.2: luật lõi chạy được, 7 lá đã có tranh, hình 3D còn là khối tạm. Tên game là tên tạm.
 
 ## Chạy tại máy
 
@@ -40,7 +40,7 @@ Bốn luồng AI làm song song, mỗi luồng một mảng: đồ họa, gamepl
 | --- | --- |
 | Luật chơi | Lõi, 4 trên 11 kỹ năng, 6 trên 12 lá hỗ trợ, 22 test |
 | Máy đối thủ | Mức Trứng Non |
-| Đồ họa | Sân khấu 3D hình khối, giao diện tối thiểu |
+| Đồ họa | Bộ nhận diện cam–đen, tranh cho 7 trên 42 lá, mặt sau lá bài, sân khấu 3D hình khối |
 | Cốt truyện | Một chương mẫu |
 | Hiệu năng | CI, ngân sách dung lượng, đồng hồ khung hình |
 | Tự động hóa | Máy tự gộp PR, bảng tin tiến độ |

@@ -4,7 +4,9 @@ Thư mục của luồng Đồ họa. Chứa các bản mô tả bằng lời đ
 
 | Tệp | Nội dung | Nhiệm vụ |
 | --- | --- | --- |
-| `NHAN_DIEN.md` | Bảng màu, phông chữ, biểu tượng năm nhóm, khung lá bài | DH-001 |
+| `NHAN_DIEN.md` | Bộ nhận diện cam–đen đã chốt: bảng màu, quy ước lá bài và tranh | QĐ-009, DH-001 |
+| `tranh-cho-gan/` | Tranh đã cắt, chờ có lá bài | |
+| `cong-cu/` | Công cụ và tọa độ cắt tranh gốc | |
 | `TRANH_LA_BAI.md` | Mô tả tranh cho từng lá trong 42 lá | DH-008 |
 | `MO_HINH.md` | Yêu cầu kỹ thuật cho mô hình glTF: bộ xương, tên đoạn chuyển động, giới hạn tam giác | DH-007 |
 

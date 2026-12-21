@@ -57,3 +57,11 @@ Chỉ chủ dự án ghi trạng thái "Đã chốt". Luồng AI được thêm 
 - **Quyết định:** Dùng tác vụ theo lịch của ứng dụng Codex trên máy tính của chủ dự án, bốn tác vụ cho bốn luồng, mỗi giờ một lần, mỗi tác vụ chạy trong worktree nền riêng. Điện thoại dùng để theo dõi `docs/BANG_TIN.md` và xử lý PR chờ.
 - **Hệ quả:** Máy tính phải bật và ứng dụng phải mở thì lịch mới chạy. Phiên làm việc cần mạng cho `git` và `gh`, nên kho gom các bước đó vào lệnh `npm run phien` để chỉ phải cho phép một lệnh chạy ngoài hộp cát.
 - **Phương án chưa dùng:** chạy Codex trong GitHub Actions bằng khóa API, không cần máy tính bật nhưng trả tiền theo lượng dùng.
+
+## QĐ-009 — Tranh nền tảng và bộ nhận diện
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Đã chốt
+- **Quyết định:** Bộ tranh lá bài do chủ dự án cung cấp là nền tảng đồ họa của game. Nhận diện: phong cách "hồ sơ loài", tông cam–đen. Chi tiết ở `docs/my-thuat/NHAN_DIEN.md`.
+- **Đã dùng:** tranh của 7 loài trong bộ bài và mặt sau lá bài. Tranh của 5 loài chưa có lá được giữ ở `docs/my-thuat/tranh-cho-gan/`.
+- **Không dùng:** 5 lá vẽ Indominus Rex, Indoraptor, Blue Raptor, D-Rex, vì đó là sinh vật và cá thể riêng của một loạt phim.
+- **Còn thiếu:** tên công cụ tạo tranh và xác nhận điều khoản dùng thương mại, để hoàn tất sổ `public/assets/art/NGUON.md`.

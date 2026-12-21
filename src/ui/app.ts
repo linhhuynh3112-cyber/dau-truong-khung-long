@@ -14,6 +14,7 @@ const HUMAN: PlayerIndex = 0;
 const AI: PlayerIndex = 1;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const ART = `${import.meta.env.BASE_URL}assets/art/`;
 
 export class App {
   private state!: GameState;
@@ -239,7 +240,11 @@ export class App {
       ).join('');
       parts.push(`<span class="foods" title="${t('label.food')}: ${food}">${foodIcons}</span>`);
     }
-    if (hand !== null) parts.push(`<span>${t('label.oppHand')}: ${hand}</span>`);
+    if (hand !== null) {
+      const back = `<i class="back" style="background-image:url('${ART}mat-sau.webp')"></i>`;
+      const backs = Array.from({ length: hand }, () => back).join('');
+      parts.push(`<span class="backs" title="${t('label.oppHand')}: ${hand}">${backs}</span>`);
+    }
     parts.push(`<span>${t('label.deck')}: ${deck}</span>`, `<span>${t('label.fossils')}: ${fossils}</span>`);
     return parts.join('');
   }
@@ -275,9 +280,11 @@ export class App {
     const sub = c.loai === 'khung_long' ? c.tenKhoaHoc : t(`kind.${c.kieu}`);
     const text = c.loai === 'khung_long' ? (c.kyNang ? `${c.kyNang.ten}: ${c.kyNang.moTa}` : '') : c.moTa;
     const group = c.loai === 'khung_long' ? t(`group.${c.nhom}`) : c.hopNhom ? t(`group.${c.hopNhom}`) : '';
-    const power = c.loai === 'khung_long' ? `<span class="pw">${c.sucManh}</span>` : '';
+    const power = c.loai === 'khung_long' ? `<span class="pw" title="${t('label.power')}">${c.sucManh}</span>` : '';
+    const picture = c.loai === 'khung_long' && c.tranh ? ` style="background-image:url('${ART}${c.tranh}')"` : '';
     return (
       `<button class="${classes.join(' ')}" data-act="hand" data-i="${i}">` +
+      `<span class="art"${picture}></span>` +
       `<span class="cost" title="${t('label.cost')}">${c.gia}</span>` +
       `<span class="nm">${esc(title)}</span><span class="sub">${esc(sub)}</span>` +
       `<span class="grp">${esc(group)}</span><span class="tx">${esc(text)}</span>${power}</button>`

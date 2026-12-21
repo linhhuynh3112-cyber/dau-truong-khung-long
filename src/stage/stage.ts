@@ -98,8 +98,8 @@ export function createStage(canvas: HTMLCanvasElement, lanes: number, speed = 1)
   }
   const stone = new MeshStandardMaterial({ color: 0x9a9a92, flatShading: true, roughness: 1 });
   const padMaterial = [
-    new MeshStandardMaterial({ color: 0xdfe8d8, roughness: 1 }),
-    new MeshStandardMaterial({ color: 0xe9dfd3, roughness: 1 }),
+    new MeshStandardMaterial({ color: 0x4a3524, roughness: 1 }),
+    new MeshStandardMaterial({ color: 0x3a2a1e, roughness: 1 }),
   ];
 
   for (const player of [0, 1] as const) {

@@ -30,7 +30,7 @@
       },
       "boXuong": "hai_chan",
       "moHinh": null,
-      "tranh": null
+      "tranh": "tho_san_nhanh.webp"
     },
     {
       "ma": "bo_sung",
@@ -61,7 +61,7 @@
       },
       "boXuong": "hai_chan",
       "moHinh": null,
-      "tranh": null
+      "tranh": "ham_sat.webp"
     },
     {
       "ma": "lung_buom",
@@ -92,7 +92,7 @@
       },
       "boXuong": "hai_chan",
       "moHinh": null,
-      "tranh": null
+      "tranh": "bao_chua.webp"
     },
     {
       "ma": "sung_nho",
@@ -141,7 +141,7 @@
       },
       "boXuong": "bon_chan_thap",
       "moHinh": null,
-      "tranh": null
+      "tranh": "lung_gai.webp"
     },
     {
       "ma": "vuong_mien_gai",
@@ -185,7 +185,7 @@
       "kyNang": null,
       "boXuong": "bon_chan_thap",
       "moHinh": null,
-      "tranh": null
+      "tranh": "ba_sung.webp"
     },
     {
       "ma": "co_dai_nhi",
@@ -242,7 +242,7 @@
       "kyNang": null,
       "boXuong": "bon_chan_co_dai",
       "moHinh": null,
-      "tranh": null
+      "tranh": "sam_ren.webp"
     },
     {
       "ma": "thap_canh",
@@ -255,7 +255,7 @@
       "kyNang": null,
       "boXuong": "bon_chan_co_dai",
       "moHinh": null,
-      "tranh": null
+      "tranh": "thap_canh.webp"
     },
     {
       "ma": "khong_lo",

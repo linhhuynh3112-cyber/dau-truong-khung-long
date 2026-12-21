@@ -27,3 +27,4 @@ Các mốc theo lộ trình ở `docs/GDD.md` mục 11.
 
 - Chọn giấy phép cho kho mã (QĐ-005).
 - Xác nhận các quyết định "Đang áp dụng" trong `docs/QUYET_DINH.md`.
+- Ghi tên công cụ đã tạo bộ tranh và xác nhận điều khoản dùng thương mại vào `public/assets/art/NGUON.md` (QĐ-009).
