@@ -27,6 +27,7 @@ Bốn luồng AI làm song song, mỗi luồng một mảng: đồ họa, gamepl
 | Game được thiết kế ra sao | [docs/GDD.md](docs/GDD.md) |
 | Luật chung cho mọi luồng AI | [AGENTS.md](AGENTS.md) |
 | Cách giao việc cho Codex | [docs/LOI_NHAC_CODEX.md](docs/LOI_NHAC_CODEX.md) |
+| Quy luật để các luồng tự phát triển liên tục | [docs/PHAT_TRIEN.md](docs/PHAT_TRIEN.md) |
 | Mỗi luồng làm gì, được sửa gì | [docs/luong/](docs/luong/) |
 | Việc đang tới đâu, PR nào đang chờ | [docs/BANG_TIN.md](docs/BANG_TIN.md) và `npm run tiendo` |
 | Phiên trước để lại gì | [docs/ban-giao/](docs/ban-giao/) |

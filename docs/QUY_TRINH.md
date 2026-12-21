@@ -1,6 +1,8 @@
 # Quy trình làm việc song song và tự gộp
 
-Bốn luồng AI chạy theo lịch mỗi giờ, mỗi phiên mở một PR, và một máy trong GitHub Actions tự gộp PR. Chủ dự án chỉ xử lý các PR bị giữ lại và các quyết định.
+Bốn luồng AI làm việc theo từng đợt, mỗi đợt mở một PR, và một máy trong GitHub Actions tự gộp PR. Chủ dự án chỉ xử lý các PR bị giữ lại và các quyết định.
+
+Tài liệu này nói về việc gộp và chống xung đột. Việc các luồng tự chọn việc, tự lập việc và bảo đảm mỗi đợt có tiến bộ nằm ở `docs/PHAT_TRIEN.md`. Cách giao việc từ điện thoại nằm ở `docs/LOI_NHAC_CODEX.md`; bảng giờ dưới đây mô tả cách chạy theo lịch trên máy tính.
 
 ## Một giờ diễn ra thế nào
 

@@ -13,7 +13,9 @@ Tệp này do chủ dự án giữ và chỉ ghi các mốc lớn.
 
 ## Mốc lớn
 
-Các mốc theo lộ trình ở `docs/GDD.md` mục 11.
+Các mốc theo lộ trình ở `docs/GDD.md` mục 11. Tiêu chí của từng luồng ở từng mốc: `docs/PHAT_TRIEN.md` mục 1.
+
+**Mốc hiện tại: M1.**
 
 | Mốc | Điều kiện đạt | Trạng thái |
 | --- | --- | --- |
@@ -22,9 +24,11 @@ Các mốc theo lộ trình ở `docs/GDD.md` mục 11.
 | M2. Bản mẫu 2D chơi được với trẻ | Kéo thả, khung lá bài, ba ván hướng dẫn, máy ba mức | Chưa đạt |
 | M3. Lát cắt 3D | Năm khủng long 3D có đủ hoạt cảnh, 30 khung hình mỗi giây trên điện thoại tầm trung | Chưa đạt |
 | M4. Bản đầy đủ | Đủ nội dung bản đầu tiên ở GDD mục 8; chơi được khi mất mạng | Chưa đạt |
+| M5. Mở rộng | Không có điểm kết thúc: bộ bài, vùng và chế độ mới theo `docs/PHAT_TRIEN.md` mục 5 | Chưa tới |
 
 ## Việc đang chờ chủ dự án
 
 - Chọn giấy phép cho kho mã (QĐ-005).
-- Xác nhận các quyết định "Đang áp dụng" trong `docs/QUYET_DINH.md`.
+- Xác nhận các quyết định "Đang áp dụng" trong `docs/QUYET_DINH.md`, trong đó có các ngưỡng của quy luật phát triển liên tục (QĐ-010).
+- Cài đặt Codex cloud cho bốn tài khoản theo `docs/LOI_NHAC_CODEX.md`.
 - Ghi tên công cụ đã tạo bộ tranh và xác nhận điều khoản dùng thương mại vào `public/assets/art/NGUON.md` (QĐ-009).

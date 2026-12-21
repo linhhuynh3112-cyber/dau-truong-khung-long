@@ -65,3 +65,17 @@ Chỉ chủ dự án ghi trạng thái "Đã chốt". Luồng AI được thêm 
 - **Đã dùng:** tranh của 7 loài trong bộ bài và mặt sau lá bài. Tranh của 5 loài chưa có lá được giữ ở `docs/my-thuat/tranh-cho-gan/`.
 - **Không dùng:** 5 lá vẽ Indominus Rex, Indoraptor, Blue Raptor, D-Rex, vì đó là sinh vật và cá thể riêng của một loạt phim.
 - **Còn thiếu:** tên công cụ tạo tranh và xác nhận điều khoản dùng thương mại, để hoàn tất sổ `public/assets/art/NGUON.md`.
+
+## QĐ-010 — Quy luật phát triển liên tục
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Đang áp dụng, chờ chủ dự án xác nhận các ngưỡng
+- **Quyết định:** Bốn luồng tự nhận việc, tự lập việc kế tiếp theo `docs/PHAT_TRIEN.md`. Mỗi đợt phải có tiến bộ đáng kể và chứng minh được; sau mỗi đợt mỗi luồng còn ít nhất 3 việc nhận được; không có đợt chỉ để lập kế hoạch. Lệnh `npm run phien -- ket-thuc` soát các điều này trước khi có PR.
+- **Ngưỡng do người viết quy luật đề xuất, chủ dự án có thể đổi:** hàng chờ tối thiểu 3 việc; cân bằng tiến ít nhất 2 điểm phần trăm; số đo hiệu năng tốt lên ít nhất 10%; năm trục cho mỗi luồng; bảng tiêu chí từng mốc cho từng luồng; mốc M5 Mở rộng.
+- **Lệch so với GDD mục 11:** GDD đặt cổng "trẻ chơi thử" giữa các giai đoạn. Theo quy luật này các luồng AI không dừng chờ cổng đó: luồng nào xong phần của mốc hiện tại thì làm tiếp mốc sau. Kết quả chơi thử với trẻ đi vào dự án qua tệp yêu cầu của chủ dự án, với ưu tiên Cao.
+- **Giới hạn:** máy tự gộp không soát lại các quy luật này; lệnh chỉ soát được hình thức của tiến bộ.
+
+## QĐ-011 — Giao việc từ điện thoại, Codex chạy trên cloud
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Đã chốt
+- **Quyết định:** Chủ dự án gửi lời nhắc cho bốn tài khoản ChatGPT từ ứng dụng điện thoại; mỗi tài khoản giữ một luồng. Lời nhắc và cách cài đặt ở `docs/LOI_NHAC_CODEX.md`. Cách chạy theo lịch trên máy tính (QĐ-008) còn dùng được.
+- **Hệ quả:** lệnh `phien` có chế độ `--tai-cho` cho môi trường cloud: không lấy mã, không đổi nhánh, không đẩy nhánh; Codex cloud tự tạo PR với tiêu đề do lệnh in ra. Mỗi đợt cần chủ dự án gửi lời nhắc, và bấm tạo PR nếu Codex chưa tạo.

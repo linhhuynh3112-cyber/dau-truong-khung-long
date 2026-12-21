@@ -15,6 +15,40 @@
     "cot-truyen": "CT",
     "hieu-nang": "HN"
   },
+  "phatTrien": {
+    "ghiChu": "Quy luật phát triển liên tục, xem docs/PHAT_TRIEN.md. hangChoToiThieu: số việc nhận được mỗi luồng phải giữ sau mỗi đợt. truc: các trục phát triển của từng luồng.",
+    "hangChoToiThieu": 3,
+    "truc": {
+      "gameplay": [
+        "Luật và kỹ năng",
+        "Cân bằng",
+        "Máy đối thủ",
+        "Chế độ chơi",
+        "Bộ bài mở rộng"
+      ],
+      "do-hoa": [
+        "Lá bài và tranh",
+        "Sân khấu 3D",
+        "Hoạt cảnh và hiệu ứng",
+        "Giao diện và thao tác",
+        "Trợ năng"
+      ],
+      "cot-truyen": [
+        "Chương truyện",
+        "Hướng dẫn chơi",
+        "Sổ tay khủng long",
+        "Lời và giọng văn",
+        "Âm thanh"
+      ],
+      "hieu-nang": [
+        "Tốc độ khung hình",
+        "Dung lượng và tải",
+        "Độ ổn định",
+        "Công cụ đo",
+        "Máy yếu và ngoại tuyến"
+      ]
+    }
+  },
   "luong": {
     "do-hoa": [
       "src/stage/**",
@@ -64,6 +98,7 @@
     "tools/tu-gop/**",
     "docs/GDD.md",
     "docs/HOP_DONG.md",
+    "docs/PHAT_TRIEN.md",
     "docs/QUY_TRINH.md",
     "docs/QUYET_DINH.md",
     "docs/LOI_NHAC_CODEX.md",
@@ -74,6 +109,8 @@
     "src/main.ts",
     "src/data.ts",
     "src/i18n.ts",
-    "src/perf/budget.json"
+    "src/perf/budget.json",
+    "docs/tien-do/MAU.md",
+    "docs/ban-giao/MAU.md"
   ]
 }

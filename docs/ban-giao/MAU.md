@@ -9,6 +9,17 @@
 
 <Ba đến sáu gạch đầu dòng. Viết kết quả, không kể lại quá trình.>
 
+## Tiến bộ của đợt này
+
+- **Người chơi được gì:** <một câu: điều mới trẻ thấy hoặc làm được. Việc nền tảng thì ghi nó mở đường cho điều gì>
+- **Trước:** <tình trạng hoặc số đo trước đợt này>
+- **Sau:** <tình trạng hoặc số đo sau đợt này>
+- **Bằng chứng:** <tên test, lệnh và kết quả, đường dẫn tệp, hoặc tham số địa chỉ để mở đúng cảnh>
+
+## Việc đã lập thêm
+
+<Mã và tên các nhiệm vụ mới lập trong đợt này, kèm nguồn. Không lập thì ghi "Không", và hàng chờ vẫn phải còn ít nhất 3 việc.>
+
 ## Cách kiểm tra
 
 <Lệnh cần chạy hoặc địa chỉ cần mở, và kết quả đúng trông như thế nào.>
