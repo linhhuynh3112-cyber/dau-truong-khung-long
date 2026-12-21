@@ -8,7 +8,7 @@ Bốn luồng AI chạy theo lịch mỗi giờ, mỗi phiên mở một PR, và
 | --- | --- |
 | :00 | Bốn phiên Codex bắt đầu từ `main` mới nhất, mỗi phiên nhận một nhiệm vụ của luồng mình |
 | khi xong | Mỗi phiên mở một PR vào `main` |
-| ngay khi có PR, và các phút :07, :22, :37, :52 | Máy tự gộp chạy: xét, gộp thử, kiểm tra, gộp hoặc từ chối, lần lượt từng PR |
+| các phút :07, :22, :37, :52, hoặc ngay khi một phiên gọi | Máy tự gộp chạy: xét, gộp thử, kiểm tra, gộp hoặc từ chối, lần lượt từng PR |
 | sau mỗi lần gộp | Bản mới được triển khai lên GitHub Pages; `docs/BANG_TIN.md` được cập nhật |
 | :00 giờ sau | Bốn phiên mới bắt đầu từ `main` đã có kết quả giờ trước |
 

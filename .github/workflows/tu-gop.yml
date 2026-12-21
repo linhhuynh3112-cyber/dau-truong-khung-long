@@ -4,15 +4,13 @@ name: Tự gộp PR
 # Còn PR khác thì tự gọi lần chạy kế tiếp. Nhờ vậy các PR được gộp lần lượt, không bao giờ song song.
 #
 # An toàn:
-# - Dùng pull_request_target nên định nghĩa quy trình luôn lấy từ main, không lấy từ PR.
+# - Chỉ chạy theo lịch hoặc khi được gọi tay, nên định nghĩa quy trình luôn lấy từ main, không lấy từ PR.
 # - Việc "chon", "gop", "bang-tin" có quyền ghi nhưng chỉ chạy mã của main.
 # - Việc "thu" chạy mã của PR nhưng chỉ có quyền đọc và không giữ thông tin đăng nhập.
 
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
-  pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review, unlabeled]
   workflow_dispatch:
 
 permissions: {}

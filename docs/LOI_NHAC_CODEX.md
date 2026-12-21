@@ -13,8 +13,7 @@ Phần còn lại là đặt lịch ở phía Codex để mỗi giờ có bốn 
 ## Cài đặt kho một lần
 
 1. Settings → Pages → Source: **GitHub Actions**.
-2. Settings → Actions → General → Workflow permissions: chọn **Read and write permissions**.
-3. Không bật quy tắc bắt buộc người duyệt trên nhánh `main`: máy tự gộp cần gộp được mà không có người duyệt.
+2. Không bật quy tắc bắt buộc người duyệt trên nhánh `main`: máy tự gộp cần gộp được mà không có người duyệt.
 
 ## Hai cách chạy Codex theo lịch
 
@@ -55,7 +54,8 @@ Bạn thuộc luồng <LUỒNG> của kho này. Đây là phiên chạy theo l�
 7. Commit, đẩy nhánh, và mở PR vào main với tiêu đề đúng mẫu:
    [<LUỒNG>] <MÃ>: <việc đã làm>
    Dùng: gh pr create --base main --title "..." --body-file <tệp bàn giao>
-8. Không tự gộp PR. Máy tự gộp của kho sẽ xử lý.
+8. Không tự gộp PR. Gọi máy tự gộp của kho: gh workflow run tu-gop.yml --ref main
+   Nếu lệnh này không chạy được thì bỏ qua: máy tự chạy 15 phút một lần.
 
 Nếu không hoàn thành được nhiệm vụ trong phiên này: không mở PR dở. Thu hẹp nhiệm vụ theo mục
 "Kết thúc phiên" trong AGENTS.md, hoặc dừng mà không mở PR.
