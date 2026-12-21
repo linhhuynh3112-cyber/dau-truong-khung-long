@@ -2,13 +2,11 @@
 
 Tệp này do máy tự gộp viết lên `main` sau mỗi lần chạy. Không sửa bằng tay: nội dung sẽ bị ghi đè.
 
-Cập nhật: 2026-12-21 13:26 UTC
+Cập nhật: 2026-12-21 13:27 UTC
 
 ## PR đang mở
 
-| PR | Luồng | Mã | Tình trạng | Tiêu đề |
-| --- | --- | --- | --- | --- |
-| #2 | do-hoa | DH-000 | Chờ chủ dự án | [do-hoa] DH-000: THỬ MÁY — PR chạm tệp được bảo vệ, phải bị giữ |
+Không có.
 
 ## Bị từ chối gần đây
 
