@@ -1,7 +1,7 @@
 // Hai lệnh mở đầu và kết thúc một phiên làm việc của một luồng AI.
 //   npm run phien -- bat-dau <luồng> [MÃ]            lấy main mới, tạo nhánh, cài đặt, in nhiệm vụ
 //   npm run phien -- ket-thuc <luồng> ["việc đã làm"]  kiểm tra, commit, đẩy nhánh, mở PR đúng mẫu
-//   thêm --thu vào ket-thuc để chỉ kiểm tra và in tiêu đề PR, không đẩy lên GitHub
+//   thêm --thu vào ket-thuc để kiểm tra, commit tại máy và in tiêu đề PR, nhưng không đẩy lên GitHub
 //
 // Gom các bước cần mạng (git fetch, npm ci, git push, gh) vào một lệnh duy nhất, để phía Codex
 // chỉ phải cho phép đúng một lệnh chạy ngoài hộp cát, và để tiêu đề PR luôn đúng mẫu máy đọc.

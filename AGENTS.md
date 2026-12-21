@@ -8,21 +8,22 @@ PR của bạn được **máy tự gộp**, không có người duyệt từng 
 
 ## Bắt đầu phiên
 
-1. Lấy `main` mới nhất và tạo nhánh từ đó. Không làm tiếp trên nhánh cũ.
+1. Chạy một lệnh duy nhất:
 
    ```bash
-   git fetch origin && git switch -c <luồng>/<MÃ>-<mô-tả-ngắn> origin/main
+   npm run phien -- bat-dau <luồng>
    ```
 
-   Nếu môi trường không cho chạy `git fetch`, bạn đang ở bản `main` mà môi trường đã lấy sẵn: làm tiếp từ đó.
-2. Chạy `npm ci`, rồi `npm run tiendo -- <luồng>`. Lệnh này in **việc kế tiếp** của luồng bạn và các cảnh báo về PR đang mở hoặc từng bị từ chối. Làm đúng nhiệm vụ nó in ra, trừ khi lời nhắc chỉ định nhiệm vụ khác.
+   Lệnh lấy `main` mới nhất, tạo nhánh từ đó, cài đặt thư viện và in **việc của phiên này** cùng các cảnh báo về PR đang mở hoặc từng bị từ chối. Làm đúng nhiệm vụ nó in ra. Lời nhắc chỉ định nhiệm vụ khác thì thêm mã vào cuối lệnh: `npm run phien -- bat-dau <luồng> GP-004`.
+2. Nếu môi trường không có mạng nên lệnh trên không chạy được: bạn đang ở bản `main` môi trường đã lấy sẵn. Chạy `npm ci` rồi `npm run tiendo -- <luồng>` để biết việc kế tiếp, và tự tạo nhánh `<luồng>/<MÃ>-<mô-tả-ngắn>`.
 3. Đọc, theo thứ tự: tệp nhiệm vụ `docs/tien-do/<luồng>/<MÃ>.md`, `docs/luong/<luồng>.md`, tệp mới nhất trong `docs/ban-giao/<luồng>/`, các tệp gửi cho luồng bạn trong `docs/yeu-cau/`.
 4. Đọc `docs/HOP_DONG.md` khi việc chạm vào sự kiện, dữ liệu lá bài hoặc chỗ nối giữa các luồng.
 
 ## Lệnh
 
 ```bash
-npm ci                        # cài đặt
+npm run phien -- bat-dau <luồng>    # mở đầu phiên: main mới, nhánh, cài đặt, in nhiệm vụ
+npm run phien -- ket-thuc <luồng>   # kết thúc phiên: kiểm tra, commit, đẩy nhánh, mở PR
 npm run dev                   # chạy thử tại máy
 npm run check                 # kiểm tra kiểu + dữ liệu + test + build + ngân sách
 npm run tiendo -- <luồng>     # việc kế tiếp của một luồng
@@ -83,10 +84,16 @@ Game nhắm nhãn 00+. Không có người duyệt từng PR, nên bạn là l�
 
 ## Kết thúc phiên
 
-1. `npm run check` đạt.
-2. Trong tệp nhiệm vụ, đổi `Trạng thái` thành `Xong`. Thay đổi này nằm trong PR: nhiệm vụ chỉ thành Xong trên `main` khi PR được gộp.
-3. Viết tệp bàn giao `docs/ban-giao/<luồng>/<NĂM-THÁNG-NGÀY>-<MÃ>.md` theo `docs/ban-giao/MAU.md`.
-4. Mở PR vào `main` với tiêu đề **đúng mẫu**, vì máy đọc tiêu đề để biết luồng:
+1. Trong tệp nhiệm vụ, đổi `Trạng thái` thành `Xong`. Thay đổi này nằm trong PR: nhiệm vụ chỉ thành Xong trên `main` khi PR được gộp.
+2. Viết tệp bàn giao `docs/ban-giao/<luồng>/<NĂM-THÁNG-NGÀY>-<MÃ>.md` theo `docs/ban-giao/MAU.md`.
+3. Chạy một lệnh duy nhất:
+
+   ```bash
+   npm run phien -- ket-thuc <luồng> "<việc đã làm, một câu ngắn>"
+   ```
+
+   Lệnh chạy `npm run check`, commit, đẩy nhánh, mở PR với tiêu đề đúng mẫu và gọi máy tự gộp. Nếu lệnh in `DỪNG`, sửa đúng điều nó nêu rồi chạy lại. Nó cũng báo trước nếu PR sẽ bị giữ vì chạm tệp ngoài phần của luồng.
+4. Nếu môi trường không có mạng nên lệnh trên không đẩy được: chạy `npm run check`, commit, và mở PR bằng công cụ của môi trường với tiêu đề **đúng mẫu**, vì máy đọc tiêu đề để biết luồng:
 
    ```text
    [<luồng>] <MÃ>: <việc đã làm>

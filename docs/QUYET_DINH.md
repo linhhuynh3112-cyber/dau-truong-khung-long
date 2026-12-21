@@ -50,3 +50,10 @@ Chỉ chủ dự án ghi trạng thái "Đã chốt". Luồng AI được thêm 
 - **Lý do giữ các tệp này cho người:** chúng quyết định cái gì được chạy, cái gì được kiểm tra và cái gì được gộp. Nếu máy tự gộp thay đổi ở đó, một PR có thể tự nới luật cho chính nó.
 - **Rủi ro chấp nhận:** không ai xem tranh, lời thoại, kiến thức trước khi chúng lên bản công khai. Bù lại bằng chơi thử định kỳ và nút hoàn lại.
 - **Cách dừng:** `tuGop.bat = false` trong `.github/so-huu.json`.
+
+## QĐ-008 — Cách chạy Codex theo lịch
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Đã chốt
+- **Quyết định:** Dùng tác vụ theo lịch của ứng dụng Codex trên máy tính của chủ dự án, bốn tác vụ cho bốn luồng, mỗi giờ một lần, mỗi tác vụ chạy trong worktree nền riêng. Điện thoại dùng để theo dõi `docs/BANG_TIN.md` và xử lý PR chờ.
+- **Hệ quả:** Máy tính phải bật và ứng dụng phải mở thì lịch mới chạy. Phiên làm việc cần mạng cho `git` và `gh`, nên kho gom các bước đó vào lệnh `npm run phien` để chỉ phải cho phép một lệnh chạy ngoài hộp cát.
+- **Phương án chưa dùng:** chạy Codex trong GitHub Actions bằng khóa API, không cần máy tính bật nhưng trả tiền theo lượng dùng.
