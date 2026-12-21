@@ -1,0 +1,43 @@
+# Sổ quyết định
+
+Mỗi quyết định ảnh hưởng tới nhiều luồng được ghi một mục ở đây. Mục mới thêm ở cuối. Không sửa mục cũ; muốn đổi thì viết mục mới ghi rõ thay cho mục nào.
+
+Chỉ chủ dự án ghi trạng thái "Đã chốt". Luồng AI được thêm mục ở trạng thái "Đề xuất". Các mục "Đang áp dụng" là lựa chọn của bản khung, có hiệu lực cho đến khi chủ dự án chốt hoặc đổi.
+
+---
+
+## QĐ-001 — Nền tảng công nghệ
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Đang áp dụng, chờ chủ dự án xác nhận
+- **Quyết định:** Game chạy trên web bằng TypeScript, Vite, Three.js; triển khai bằng GitHub Pages.
+- **Lý do:** Toàn bộ dự án là mã văn bản nên AI viết và sửa được; trẻ chơi thử chỉ cần một đường liên kết. Xem GDD mục 10.
+
+## QĐ-002 — Ngôn ngữ trong kho mã
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Đang áp dụng, chờ chủ dự án xác nhận
+- **Quyết định:** Tài liệu, commit, PR, lời trong game viết tiếng Việt. Tên hàm, biến, thư mục mã viết tiếng Anh. Tên trường và giá trị trong dữ liệu lá bài dùng từ của GDD, viết không dấu (`sucManh`, `san_moi`).
+- **Lý do:** Chủ dự án đọc được mọi tài liệu và dữ liệu; mã theo thông lệ chung.
+
+## QĐ-003 — Thư viện chạy trong trình duyệt
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Đang áp dụng, chờ chủ dự án xác nhận
+- **Quyết định:** Chỉ dùng `three`. Thêm thư viện khác cần một mục quyết định mới.
+- **Lý do:** Giữ dung lượng tải nhỏ và giảm rủi ro giấy phép.
+
+## QĐ-004 — Con số luật chơi khởi điểm
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Đề xuất
+- **Quyết định:** Bộ bài 20 lá, 6 Trứng, thưởng khắc chế +2, Thức ăn tối đa 5, năm nhóm tương khắc. Giá trị nằm ở `data/config.json`.
+- **Lý do:** Theo GDD mục 2 và 12. Đây là giá trị đề xuất, chờ chơi thử với trẻ và kết quả GP-001.
+
+## QĐ-005 — Giấy phép của kho mã
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Chờ chủ dự án
+- **Hiện trạng:** Kho công khai nhưng chưa có tệp `LICENSE`. Khi chưa có giấy phép, người khác xem được mã nhưng không được cấp quyền sử dụng lại.
+- **Cần chốt:** Giữ nguyên như vậy, hay chọn một giấy phép cho mã và một giấy phép riêng cho nội dung.
+
+## QĐ-006 — Phạm vi bản đầu tiên
+
+- **Ngày:** 21/12/2026 · **Trạng thái:** Đang áp dụng, chờ chủ dự án xác nhận
+- **Quyết định:** Không máy chủ, không tài khoản, không đấu trực tuyến, không thu thập dữ liệu, không quảng cáo, không mua bán trong game.
+- **Lý do:** GDD mục 9: giảm rủi ro pháp lý và phù hợp trẻ em.

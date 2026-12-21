@@ -1,0 +1,14 @@
+{
+  "soTrung": 6,
+  "thuongKhacChe": 2,
+  "thucAnToiDa": 5,
+  "soDuong": 3,
+  "soLaTrongBo": 20,
+  "soLaHoTro": 6,
+  "duongCongGia": { "1": 3, "2": 4, "3": 4, "4": 2, "5": 1 },
+  "toiDaBanSao": 2,
+  "toiThieuMoiNhom": 2,
+  "tayBaiDauVan": 4,
+  "tayBaiToiDa": 7,
+  "soLuotToiDa": 12
+}

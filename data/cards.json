@@ -1,0 +1,632 @@
+{
+  "phienBan": 1,
+  "khungLong": [
+    {
+      "ma": "ham_xinh",
+      "loai": "khung_long",
+      "bietDanh": "Hàm Xinh",
+      "tenKhoaHoc": "Compsognathus",
+      "nhom": "san_moi",
+      "gia": 1,
+      "sucManh": 2,
+      "kyNang": null,
+      "boXuong": "hai_chan",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "tho_san_nhanh",
+      "loai": "khung_long",
+      "bietDanh": "Thợ Săn Nhanh",
+      "tenKhoaHoc": "Velociraptor",
+      "nhom": "san_moi",
+      "gia": 2,
+      "sucManh": 3,
+      "kyNang": {
+        "ma": "san_bay",
+        "ten": "Săn bầy",
+        "moTa": "+1 cho mỗi khủng long Săn Mồi khác của bạn trên bàn.",
+        "daLapTrinh": true
+      },
+      "boXuong": "hai_chan",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "bo_sung",
+      "loai": "khung_long",
+      "bietDanh": "Bò Sừng",
+      "tenKhoaHoc": "Carnotaurus",
+      "nhom": "san_moi",
+      "gia": 3,
+      "sucManh": 6,
+      "kyNang": null,
+      "boXuong": "hai_chan",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "ham_sat",
+      "loai": "khung_long",
+      "bietDanh": "Hàm Sắt",
+      "tenKhoaHoc": "Allosaurus",
+      "nhom": "san_moi",
+      "gia": 3,
+      "sucManh": 5,
+      "kyNang": {
+        "ma": "can_xe",
+        "ten": "Cắn xé",
+        "moTa": "Thắng trận thì rút 1 lá.",
+        "daLapTrinh": true
+      },
+      "boXuong": "hai_chan",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "lung_buom",
+      "loai": "khung_long",
+      "bietDanh": "Lưng Buồm",
+      "tenKhoaHoc": "Spinosaurus",
+      "nhom": "san_moi",
+      "gia": 4,
+      "sucManh": 8,
+      "kyNang": null,
+      "boXuong": "hai_chan",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "bao_chua",
+      "loai": "khung_long",
+      "bietDanh": "Bạo Chúa",
+      "tenKhoaHoc": "Tyrannosaurus rex",
+      "nhom": "san_moi",
+      "gia": 5,
+      "sucManh": 9,
+      "kyNang": {
+        "ma": "tieng_gam",
+        "ten": "Tiếng gầm",
+        "moTa": "Khi xuất hiện, khủng long đối diện bị −2 đến hết lượt.",
+        "daLapTrinh": false
+      },
+      "boXuong": "hai_chan",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "sung_nho",
+      "loai": "khung_long",
+      "bietDanh": "Sừng Nhỏ",
+      "tenKhoaHoc": "Protoceratops",
+      "nhom": "giap_sung",
+      "gia": 1,
+      "sucManh": 2,
+      "kyNang": null,
+      "boXuong": "bon_chan_thap",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "dau_bua",
+      "loai": "khung_long",
+      "bietDanh": "Đầu Búa",
+      "tenKhoaHoc": "Pachycephalosaurus",
+      "nhom": "giap_sung",
+      "gia": 2,
+      "sucManh": 3,
+      "kyNang": {
+        "ma": "huc_dau",
+        "ten": "Húc đầu",
+        "moTa": "+2 khi chủ động tấn công.",
+        "daLapTrinh": true
+      },
+      "boXuong": "hai_chan",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "lung_gai",
+      "loai": "khung_long",
+      "bietDanh": "Lưng Gai",
+      "tenKhoaHoc": "Stegosaurus",
+      "nhom": "giap_sung",
+      "gia": 3,
+      "sucManh": 5,
+      "kyNang": {
+        "ma": "duoi_gai",
+        "ten": "Đuôi gai",
+        "moTa": "Kẻ hạ nó cũng bị hạ.",
+        "daLapTrinh": false
+      },
+      "boXuong": "bon_chan_thap",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "vuong_mien_gai",
+      "loai": "khung_long",
+      "bietDanh": "Vương Miện Gai",
+      "tenKhoaHoc": "Styracosaurus",
+      "nhom": "giap_sung",
+      "gia": 3,
+      "sucManh": 6,
+      "kyNang": null,
+      "boXuong": "bon_chan_thap",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "xe_tang",
+      "loai": "khung_long",
+      "bietDanh": "Xe Tăng",
+      "tenKhoaHoc": "Ankylosaurus",
+      "nhom": "giap_sung",
+      "gia": 4,
+      "sucManh": 7,
+      "kyNang": {
+        "ma": "giap_cung",
+        "ten": "Giáp cứng",
+        "moTa": "Lần đầu thua trận, nó không bị hạ.",
+        "daLapTrinh": false
+      },
+      "boXuong": "bon_chan_thap",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "ba_sung",
+      "loai": "khung_long",
+      "bietDanh": "Ba Sừng",
+      "tenKhoaHoc": "Triceratops",
+      "nhom": "giap_sung",
+      "gia": 5,
+      "sucManh": 10,
+      "kyNang": null,
+      "boXuong": "bon_chan_thap",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "co_dai_nhi",
+      "loai": "khung_long",
+      "bietDanh": "Cổ Dài Nhí",
+      "tenKhoaHoc": "Plateosaurus",
+      "nhom": "co_dai",
+      "gia": 1,
+      "sucManh": 2,
+      "kyNang": null,
+      "boXuong": "bon_chan_co_dai",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "gai_doi",
+      "loai": "khung_long",
+      "bietDanh": "Gai Đôi",
+      "tenKhoaHoc": "Amargasaurus",
+      "nhom": "co_dai",
+      "gia": 2,
+      "sucManh": 4,
+      "kyNang": null,
+      "boXuong": "bon_chan_co_dai",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "duoi_roi",
+      "loai": "khung_long",
+      "bietDanh": "Đuôi Roi",
+      "tenKhoaHoc": "Diplodocus",
+      "nhom": "co_dai",
+      "gia": 3,
+      "sucManh": 5,
+      "kyNang": {
+        "ma": "quat_duoi",
+        "ten": "Quật đuôi",
+        "moTa": "Khi xuất hiện, hạ 1 khủng long đối thủ có Sức mạnh từ 2 trở xuống.",
+        "daLapTrinh": false
+      },
+      "boXuong": "bon_chan_co_dai",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "sam_ren",
+      "loai": "khung_long",
+      "bietDanh": "Sấm Rền",
+      "tenKhoaHoc": "Apatosaurus",
+      "nhom": "co_dai",
+      "gia": 3,
+      "sucManh": 6,
+      "kyNang": null,
+      "boXuong": "bon_chan_co_dai",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "thap_canh",
+      "loai": "khung_long",
+      "bietDanh": "Tháp Canh",
+      "tenKhoaHoc": "Brachiosaurus",
+      "nhom": "co_dai",
+      "gia": 4,
+      "sucManh": 8,
+      "kyNang": null,
+      "boXuong": "bon_chan_co_dai",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "khong_lo",
+      "loai": "khung_long",
+      "bietDanh": "Khổng Lồ",
+      "tenKhoaHoc": "Argentinosaurus",
+      "nhom": "co_dai",
+      "gia": 5,
+      "sucManh": 10,
+      "kyNang": null,
+      "boXuong": "bon_chan_co_dai",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "canh_nho",
+      "loai": "khung_long",
+      "bietDanh": "Cánh Nhỏ",
+      "tenKhoaHoc": "Dimorphodon",
+      "nhom": "bay_luon",
+      "gia": 1,
+      "sucManh": 2,
+      "kyNang": null,
+      "boXuong": "co_canh",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "mo_dai",
+      "loai": "khung_long",
+      "bietDanh": "Mỏ Dài",
+      "tenKhoaHoc": "Pterodactylus",
+      "nhom": "bay_luon",
+      "gia": 2,
+      "sucManh": 4,
+      "kyNang": null,
+      "boXuong": "co_canh",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "mao_buom",
+      "loai": "khung_long",
+      "bietDanh": "Mào Buồm",
+      "tenKhoaHoc": "Tapejara",
+      "nhom": "bay_luon",
+      "gia": 3,
+      "sucManh": 6,
+      "kyNang": null,
+      "boXuong": "co_canh",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "canh_rong",
+      "loai": "khung_long",
+      "bietDanh": "Cánh Rộng",
+      "tenKhoaHoc": "Pteranodon",
+      "nhom": "bay_luon",
+      "gia": 3,
+      "sucManh": 5,
+      "kyNang": {
+        "ma": "luon_qua",
+        "ten": "Lượn qua",
+        "moTa": "Khi tấn công, được bay qua khủng long đối diện để làm vỡ 1 Trứng.",
+        "daLapTrinh": false
+      },
+      "boXuong": "co_canh",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "mo_thia",
+      "loai": "khung_long",
+      "bietDanh": "Mỏ Thìa",
+      "tenKhoaHoc": "Tropeognathus",
+      "nhom": "bay_luon",
+      "gia": 4,
+      "sucManh": 8,
+      "kyNang": null,
+      "boXuong": "co_canh",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "chua_te_bau_troi",
+      "loai": "khung_long",
+      "bietDanh": "Chúa Tể Bầu Trời",
+      "tenKhoaHoc": "Quetzalcoatlus",
+      "nhom": "bay_luon",
+      "gia": 5,
+      "sucManh": 9,
+      "kyNang": {
+        "ma": "doi_gio",
+        "ten": "Đổi gió",
+        "moTa": "Sau khi tấn công, được bay sang 1 ô trống của bạn.",
+        "daLapTrinh": false
+      },
+      "boXuong": "co_canh",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "ca_than_lan",
+      "loai": "khung_long",
+      "bietDanh": "Cá Thằn Lằn",
+      "tenKhoaHoc": "Ichthyosaurus",
+      "nhom": "duoi_nuoc",
+      "gia": 1,
+      "sucManh": 2,
+      "kyNang": null,
+      "boXuong": "boi",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "chan_mang",
+      "loai": "khung_long",
+      "bietDanh": "Chân Màng",
+      "tenKhoaHoc": "Nothosaurus",
+      "nhom": "duoi_nuoc",
+      "gia": 2,
+      "sucManh": 4,
+      "kyNang": null,
+      "boXuong": "boi",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "co_ran",
+      "loai": "khung_long",
+      "bietDanh": "Cổ Rắn",
+      "tenKhoaHoc": "Plesiosaurus",
+      "nhom": "duoi_nuoc",
+      "gia": 3,
+      "sucManh": 5,
+      "kyNang": {
+        "ma": "lan_sau",
+        "ten": "Lặn sâu",
+        "moTa": "+2 khi bị tấn công.",
+        "daLapTrinh": true
+      },
+      "boXuong": "boi",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "co_sieu_dai",
+      "loai": "khung_long",
+      "bietDanh": "Cổ Siêu Dài",
+      "tenKhoaHoc": "Elasmosaurus",
+      "nhom": "duoi_nuoc",
+      "gia": 3,
+      "sucManh": 6,
+      "kyNang": null,
+      "boXuong": "boi",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "ham_thep",
+      "loai": "khung_long",
+      "bietDanh": "Hàm Thép",
+      "tenKhoaHoc": "Liopleurodon",
+      "nhom": "duoi_nuoc",
+      "gia": 4,
+      "sucManh": 8,
+      "kyNang": null,
+      "boXuong": "boi",
+      "moHinh": null,
+      "tranh": null
+    },
+    {
+      "ma": "thuy_quai",
+      "loai": "khung_long",
+      "bietDanh": "Thủy Quái",
+      "tenKhoaHoc": "Mosasaurus",
+      "nhom": "duoi_nuoc",
+      "gia": 5,
+      "sucManh": 9,
+      "kyNang": {
+        "ma": "keo_xuong_vuc",
+        "ten": "Kéo xuống vực",
+        "moTa": "Khi xuất hiện, đưa khủng long đối diện giá từ 3 trở xuống về tay đối thủ.",
+        "daLapTrinh": false
+      },
+      "boXuong": "boi",
+      "moHinh": null,
+      "tranh": null
+    }
+  ],
+  "hoTro": [
+    {
+      "ma": "nanh_vuot_sac",
+      "loai": "ho_tro",
+      "ten": "Nanh Vuốt Sắc",
+      "kieu": "trang_bi",
+      "gia": 2,
+      "moTa": "+2 Sức mạnh.",
+      "hopNhom": "san_moi",
+      "tacDung": {
+        "ma": "tang_suc_manh_vinh_vien",
+        "mucTieu": "khung_long_cua_ban",
+        "giaTri": 2
+      },
+      "daLapTrinh": true
+    },
+    {
+      "ma": "giap_da",
+      "loai": "ho_tro",
+      "ten": "Giáp Đá",
+      "kieu": "trang_bi",
+      "gia": 2,
+      "moTa": "Chặn 1 lần bị hạ.",
+      "hopNhom": "giap_sung",
+      "tacDung": {
+        "ma": "khien",
+        "mucTieu": "khung_long_cua_ban",
+        "giaTri": 1
+      },
+      "daLapTrinh": false
+    },
+    {
+      "ma": "rung_duong_xi",
+      "loai": "ho_tro",
+      "ten": "Rừng Dương Xỉ",
+      "kieu": "tang_luc",
+      "gia": 1,
+      "moTa": "+3 Sức mạnh đến hết lượt.",
+      "hopNhom": "co_dai",
+      "tacDung": {
+        "ma": "tang_suc_manh_tam_thoi",
+        "mucTieu": "khung_long_cua_ban",
+        "giaTri": 3
+      },
+      "daLapTrinh": true
+    },
+    {
+      "ma": "gio_loc",
+      "loai": "ho_tro",
+      "ten": "Gió Lốc",
+      "kieu": "su_kien",
+      "gia": 1,
+      "moTa": "Chuyển khủng long của bạn sang ô trống; nó được tấn công thêm 1 lần.",
+      "hopNhom": "bay_luon",
+      "tacDung": {
+        "ma": "chuyen_o",
+        "mucTieu": "khung_long_cua_ban",
+        "giaTri": 1
+      },
+      "daLapTrinh": false
+    },
+    {
+      "ma": "song_than",
+      "loai": "ho_tro",
+      "ten": "Sóng Thần",
+      "kieu": "su_kien",
+      "gia": 2,
+      "moTa": "Đưa khủng long đối diện giá từ 3 trở xuống về tay đối thủ.",
+      "hopNhom": "duoi_nuoc",
+      "tacDung": {
+        "ma": "ve_tay_doi_dien",
+        "mucTieu": "khung_long_cua_ban",
+        "giaTri": 3
+      },
+      "daLapTrinh": false
+    },
+    {
+      "ma": "trung_no_som",
+      "loai": "ho_tro",
+      "ten": "Trứng Nở Sớm",
+      "kieu": "su_kien",
+      "gia": 1,
+      "moTa": "Rút 2 lá.",
+      "hopNhom": null,
+      "tacDung": {
+        "ma": "rut_bai",
+        "mucTieu": "khong",
+        "giaTri": 2
+      },
+      "daLapTrinh": true
+    },
+    {
+      "ma": "hoa_thach_song_lai",
+      "loai": "ho_tro",
+      "ten": "Hóa Thạch Sống Lại",
+      "kieu": "su_kien",
+      "gia": 3,
+      "moTa": "Đưa 1 khủng long giá từ 3 trở xuống từ Bãi Hóa thạch của bạn vào ô trống.",
+      "hopNhom": null,
+      "tacDung": {
+        "ma": "hoi_sinh",
+        "mucTieu": "khong",
+        "giaTri": 3
+      },
+      "daLapTrinh": false
+    },
+    {
+      "ma": "mua_thien_thach",
+      "loai": "ho_tro",
+      "ten": "Mưa Thiên Thạch",
+      "kieu": "su_kien",
+      "gia": 3,
+      "moTa": "Hạ mọi khủng long có Sức mạnh từ 3 trở xuống của cả hai bên.",
+      "hopNhom": null,
+      "tacDung": {
+        "ma": "ha_toan_ban",
+        "mucTieu": "khong",
+        "giaTri": 3
+      },
+      "daLapTrinh": false
+    },
+    {
+      "ma": "nui_lua_phun",
+      "loai": "ho_tro",
+      "ten": "Núi Lửa Phun",
+      "kieu": "tang_luc",
+      "gia": 2,
+      "moTa": "Khủng long đối thủ ở 1 đường bị −3 đến hết lượt.",
+      "hopNhom": null,
+      "tacDung": {
+        "ma": "giam_suc_manh_doi_thu_tam_thoi",
+        "mucTieu": "khung_long_doi_thu",
+        "giaTri": 3
+      },
+      "daLapTrinh": true
+    },
+    {
+      "ma": "bua_tiec_lon",
+      "loai": "ho_tro",
+      "ten": "Bữa Tiệc Lớn",
+      "kieu": "su_kien",
+      "gia": 0,
+      "moTa": "Nhận thêm 1 Thức ăn trong lượt này.",
+      "hopNhom": null,
+      "tacDung": {
+        "ma": "them_thuc_an",
+        "mucTieu": "khong",
+        "giaTri": 1
+      },
+      "daLapTrinh": true
+    },
+    {
+      "ma": "nguy_trang",
+      "loai": "ho_tro",
+      "ten": "Ngụy Trang",
+      "kieu": "tang_luc",
+      "gia": 1,
+      "moTa": "Khủng long đối diện không được tấn công trong lượt tới của đối thủ.",
+      "hopNhom": null,
+      "tacDung": {
+        "ma": "chan_tan_cong",
+        "mucTieu": "khung_long_cua_ban",
+        "giaTri": 1
+      },
+      "daLapTrinh": false
+    },
+    {
+      "ma": "to_trung_an_toan",
+      "loai": "ho_tro",
+      "ten": "Tổ Trứng An Toàn",
+      "kieu": "su_kien",
+      "gia": 2,
+      "moTa": "Hồi 1 Trứng, tối đa 6.",
+      "hopNhom": null,
+      "tacDung": {
+        "ma": "hoi_trung",
+        "mucTieu": "khong",
+        "giaTri": 1
+      },
+      "daLapTrinh": true
+    }
+  ]
+}

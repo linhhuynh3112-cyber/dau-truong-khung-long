@@ -1,0 +1,33 @@
+{
+  "name": "dau-truong-khung-long",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate": "tsx tools/validate-data.ts",
+    "sim": "tsx tools/sim.ts",
+    "budget": "node tools/check-budget.mjs",
+    "check": "npm run typecheck && npm run validate && npm run test && npm run build && npm run budget",
+    "tiendo": "node tools/tien-do.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Đấu Trường Khủng Long – game thẻ bài khủng long tiếng Việt cho học sinh tiểu học"
+}

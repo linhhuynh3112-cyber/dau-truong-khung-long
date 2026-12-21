@@ -1,0 +1,26 @@
+{
+  "ma": "c01",
+  "tieuDe": "Thung lũng Hổ Phách",
+  "vung": "san_moi",
+  "ghiChu": "Chương mẫu để thử khuôn dữ liệu. Luồng Cốt truyện được viết lại toàn bộ.",
+  "canh": [
+    {
+      "ma": "mo_dau",
+      "luc": "truoc_tran",
+      "theBai": ["ham_xinh"],
+      "loiThoai": [
+        { "nguoiNoi": "Người dẫn đường", "loi": "Chào bạn! Đêm qua, một trận mưa sao băng đã làm rơi sáu quả Trứng Hổ Phách." },
+        { "nguoiNoi": "Người dẫn đường", "loi": "Mỗi quả Trứng giữ ánh sáng của cả thung lũng. Bạn giúp tôi bảo vệ chúng nhé?" },
+        { "nguoiNoi": "Hàm Xinh", "loi": "Chíp! Tớ nhỏ thôi, nhưng tớ chạy nhanh lắm. Cho tớ ra sân trước đi!" }
+      ]
+    },
+    {
+      "ma": "sau_tran_thang",
+      "luc": "sau_tran_thang",
+      "theBai": [],
+      "loiThoai": [
+        { "nguoiNoi": "Người dẫn đường", "loi": "Giỏi lắm! Trứng vẫn sáng. Phía trước là rừng của nhóm Săn Mồi." }
+      ]
+    }
+  ]
+}

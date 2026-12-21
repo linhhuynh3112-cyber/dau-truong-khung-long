@@ -1,0 +1,10 @@
+{
+  "ghiChu": "Ngân sách hiệu năng. Chỉ luồng Hiệu năng được nới các con số này, kèm lý do trong docs/QUYET_DINH.md.",
+  "jsGzipKB": 260,
+  "cssGzipKB": 20,
+  "tongDistKB": 6000,
+  "moiMoHinhKB": 300,
+  "moiAnhKB": 250,
+  "tamGiacMoiMoHinh": 8000,
+  "khungHinhMoiGiay": 30
+}
